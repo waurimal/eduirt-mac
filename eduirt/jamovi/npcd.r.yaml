@@ -1,0 +1,247 @@
+---
+name: npcd
+title: 비모수 인지진단 (소규모)
+jrs: '1.1'
+items:
+- name: instructions
+  title: 안내
+  type: Html
+  visible: true
+- name: info
+  title: 분석 정보
+  type: Table
+  clearWith: &id001
+  - items
+  - code
+  - toggle
+  - method
+  - hierarchy
+  - answerKey
+  columns:
+  - name: name
+    title: ''
+    type: text
+  - name: value
+    title: ''
+    type: text
+  refs:
+  - npc
+  - gnpc
+  - ggplot2
+- name: qtab
+  title: Q행렬
+  type: Table
+  clearWith: *id001
+  columns:
+  - name: item
+    title: 문항
+    type: text
+- name: prev
+  title: 인지요소 숙달 인원
+  type: Table
+  visible: (prevTab)
+  clearWith: *id001
+  columns:
+  - name: att
+    title: 인지요소
+    type: text
+  - name: label
+    title: 이름
+    type: text
+  - name: nm
+    title: 숙달
+    type: integer
+  - name: nn
+    title: 미숙달
+    type: integer
+  - name: nu
+    title: 판정 보류
+    type: integer
+  - name: p
+    title: 숙달 비율 (판정된 학생)
+    type: number
+  - name: mar
+    title: 판정 여유 중앙값
+    type: number
+- name: classes
+  title: 숙달 프로파일 인원
+  type: Table
+  visible: (classTab)
+  clearWith: *id001
+  columns:
+  - name: pattern
+    title: 프로파일
+    type: text
+  - name: label
+    title: 숙달한 인지요소
+    type: text
+  - name: n
+    title: 인원
+    type: integer
+  - name: prop
+    title: 비율
+    type: number
+- name: itemTab
+  title: 문항 점검
+  type: Table
+  visible: (itemTab)
+  clearWith: *id001
+  columns:
+  - name: item
+    title: 문항
+    type: text
+  - name: req
+    title: 필요한 인지요소
+    type: text
+  - name: p
+    title: 정답률
+    type: number
+  - name: n1
+    title: 숙달 학생 수
+    type: integer
+  - name: slip
+    title: 숙달 학생 오답률
+    type: number
+  - name: n0
+    title: 미숙달 학생 수
+    type: integer
+  - name: guess
+    title: 미숙달 학생 정답률
+    type: number
+  - name: agree
+    title: 이상 응답 일치율
+    type: number
+  - name: flag
+    title: 점검
+    type: text
+- name: stuList
+  title: 학생별 판정표
+  type: Table
+  visible: (stuList)
+  clearWith: *id001
+  columns:
+  - name: row
+    title: 행
+    type: text
+  - name: total
+    title: 정답 수
+    type: integer
+  - name: prof
+    title: 프로파일
+    type: text
+  - name: ties
+    title: 동점 프로파일
+    type: integer
+- name: clusterTab
+  title: 학급 인지요소 지도 (숙달 비율, 판정된 학생 기준)
+  type: Table
+  visible: (plotCluster)
+  clearWith:
+  - items
+  - code
+  - toggle
+  - method
+  - hierarchy
+  - answerKey
+  - cluster
+  columns:
+  - name: cl
+    title: 학급
+    type: text
+  - name: n
+    title: N
+    type: integer
+- name: stuTab
+  title: 학생 진단 보고서
+  type: Table
+  clearWith:
+  - items
+  - code
+  - toggle
+  - method
+  - hierarchy
+  - answerKey
+  - student
+  columns:
+  - name: att
+    title: 인지요소
+    type: text
+  - name: label
+    title: 이름
+    type: text
+  - name: dec
+    title: 판정
+    type: text
+  - name: mar
+    title: 판정 여유
+    type: number
+- name: prevPlot
+  title: 인지요소 숙달 인원
+  type: Image
+  width: 550
+  height: 380
+  renderFun: .plotPrev
+  visible: (plotPrev)
+  clearWith: *id001
+- name: clusterPlot
+  title: 학급 인지요소 지도
+  type: Image
+  width: 650
+  height: 450
+  renderFun: .plotCluster
+  visible: (plotCluster)
+  clearWith:
+  - items
+  - code
+  - toggle
+  - method
+  - hierarchy
+  - answerKey
+  - cluster
+- name: apa
+  title: 논문용 결과 (APA 양식)
+  type: Group
+  visible: (apaOut)
+  items:
+  - name: tabs
+    title: ''
+    type: Html
+  - name: cap1
+    title: ''
+    type: Html
+  - name: fig1
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note1
+    title: ''
+    type: Html
+  - name: cap2
+    title: ''
+    type: Html
+  - name: fig2
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note2
+    title: ''
+    type: Html
+  - name: text
+    title: ''
+    type: Html
+- name: profOut
+  title: 숙달 프로파일
+  type: Output
+  initInRun: true
+  measureType: nominal
+  clearWith: *id001
+- name: attOut
+  title: 인지요소 판정
+  type: Output
+  measureType: nominal
+  clearWith: *id001
+...

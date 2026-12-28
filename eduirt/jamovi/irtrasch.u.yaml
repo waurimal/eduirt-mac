@@ -1,0 +1,107 @@
+---
+title: Rasch 분석 (추정 방식 비교)
+name: irtrasch
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+- type: VariableSupplier
+  persistentItems: false
+  stretchFactor: 1
+  children:
+  - type: TargetLayoutBox
+    label: 문항
+    children:
+    - type: VariablesListBox
+      name: items
+      isTarget: true
+  - type: TargetLayoutBox
+    label: 집단 나누기 변수 (선택)
+    children:
+    - type: VariablesListBox
+      name: splitVar
+      isTarget: true
+      maxItemCount: 1
+- type: CollapseBox
+  label: 모형
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: ComboBox
+      name: model
+    - type: TextBox
+      name: answerKey
+      format: string
+      width: largest
+    - type: Label
+      label: 추정 방식
+      children:
+      - type: CheckBox
+        name: methods_cml
+        optionName: methods
+        optionPart: cml
+      - type: CheckBox
+        name: methods_mml
+        optionName: methods
+        optionPart: mml
+      - type: CheckBox
+        name: methods_jml
+        optionName: methods
+        optionPart: jml
+- type: CollapseBox
+  label: 출력
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: thresholds
+    - type: ComboBox
+      name: fitMethod
+    - type: CheckBox
+      name: itemfit
+    - type: CheckBox
+      name: sepRel
+    - type: CheckBox
+      name: lrTest
+    - type: ComboBox
+      name: lrSplit
+    - type: CheckBox
+      name: waldTest
+    - type: CheckBox
+      name: plotCompare
+    - type: CheckBox
+      name: plotLR
+    - type: CheckBox
+      name: plotWright
+- type: CollapseBox
+  label: 저장
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: Output
+      name: wleOut
+- type: CollapseBox
+  label: 논문용 결과 (APA)
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: apaOut
+      children:
+      - type: TextBox
+        name: apaNum
+        format: number
+        enable: (apaOut)
+...

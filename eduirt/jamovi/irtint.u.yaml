@@ -1,0 +1,320 @@
+---
+title: IRT 분석 (인터랙티브)
+name: irtint
+jus: '3.0'
+stage: 0
+compilerMode: tame
+events:
+  update: ./intevents::update
+children:
+- type: VariableSupplier
+  persistentItems: true
+  stretchFactor: 1
+  children:
+  - type: TargetLayoutBox
+    label: 요인
+    children:
+    - type: ListBox
+      name: factors
+      height: large
+      addButton: 요인 추가
+      templateName: linreg-block-template
+      events:
+        listItemAdded: ./intevents::onFactorAdded
+        listItemRemoved: ./intevents::onFactorsChanged
+        change: ./intevents::onFactorVarsChanged
+      template:
+        type: LayoutBox
+        margin: normal
+        children:
+        - type: TextBox
+          valueKey:
+          - label
+          borderless: true
+          name: blockName
+          stretchFactor: 1
+          margin: normal
+          events:
+            change: ./intevents::onFactorNameChange
+        - type: VariablesListBox
+          valueFilter: unique
+          valueKey:
+          - vars
+          name: blockList
+          isTarget: true
+          height: auto
+          ghostText: 문항을 여기로 끌어 오세요
+- type: CollapseBox
+  label: 모형
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: ComboBox
+      name: structure
+    - type: CheckBox
+      name: factorCor
+      enable: (structure:cfa)
+    - type: TextBox
+      name: nfact
+      format: number
+      enable: (structure:efa)
+    - type: ComboBox
+      name: rotate
+      enable: (structure:efa)
+    - type: TextBox
+      name: twoTier
+      format: string
+      width: largest
+      enable: (structure:bifactor)
+    - type: ComboBox
+      name: itemtype
+    - type: TextBox
+      name: itemtypeSpec
+      format: string
+      width: largest
+    - type: TextBox
+      name: answerKey
+      format: string
+      width: largest
+    - type: ComboBox
+      name: missing
+    - type: CheckBox
+      name: missTab
+- type: CollapseBox
+  label: 추정
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: ComboBox
+      name: method
+    - type: TextBox
+      name: quadpts
+      format: number
+    - type: TextBox
+      name: tol
+      format: number
+    - type: TextBox
+      name: ncycles
+      format: number
+    - type: CheckBox
+      name: se
+      children:
+      - type: ComboBox
+        name: setype
+        enable: (se)
+    - type: ComboBox
+      name: dentype
+- type: CollapseBox
+  label: 적합도
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: m2
+      children:
+      - type: ComboBox
+        name: m2type
+        enable: (m2)
+    - type: CheckBox
+      name: itemfit
+      children:
+      - type: ComboBox
+        name: padjust
+        enable: (itemfit)
+    - type: Label
+      label: 문항 적합도 통계
+      children:
+      - type: CheckBox
+        name: fitStats_S_X2
+        optionPart: S_X2
+        optionName: fitStats
+        enable: (itemfit)
+      - type: CheckBox
+        name: fitStats_Zh
+        optionPart: Zh
+        optionName: fitStats
+        enable: (itemfit)
+      - type: CheckBox
+        name: fitStats_infit
+        optionPart: infit
+        optionName: fitStats
+        enable: (itemfit)
+      - type: CheckBox
+        name: fitStats_X2
+        optionPart: X2
+        optionName: fitStats
+        enable: (itemfit)
+      - type: CheckBox
+        name: fitStats_G2
+        optionPart: G2
+        optionName: fitStats
+        enable: (itemfit)
+      - type: CheckBox
+        name: fitStats_PV_Q1
+        optionPart: PV_Q1
+        optionName: fitStats
+        enable: (itemfit)
+    - type: CheckBox
+      name: ld
+      children:
+      - type: ComboBox
+        name: ldType
+        enable: (ld)
+      - type: TextBox
+        name: ldCut
+        format: number
+        enable: (ld)
+    - type: CheckBox
+      name: personfit
+    - type: CheckBox
+      name: personList
+      children:
+      - type: TextBox
+        name: personN
+        format: number
+        enable: (personList)
+- type: CollapseBox
+  label: 검정·정밀도
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: TextBox
+      name: wald
+      format: string
+      width: largest
+    - type: CheckBox
+      name: boot
+      children:
+      - type: TextBox
+        name: bootR
+        format: number
+        enable: (boot)
+    - type: CheckBox
+      name: areaInfo
+      children:
+      - type: TextBox
+        name: areaLo
+        format: number
+        enable: (areaInfo)
+      - type: TextBox
+        name: areaHi
+        format: number
+        enable: (areaInfo)
+    - type: CheckBox
+      name: multiIdx
+- type: CollapseBox
+  label: 모수·점수
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: ComboBox
+      name: parType
+    - type: CheckBox
+      name: loadings
+    - type: CheckBox
+      name: groupPars
+    - type: CheckBox
+      name: reliability
+    - type: ComboBox
+      name: scoreMethod
+    - type: CheckBox
+      name: scores
+    - type: CheckBox
+      name: sumTable
+- type: CollapseBox
+  label: 그래프
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: Label
+    label: 문항별
+    children:
+    - type: CheckBox
+      name: plotTrace
+    - type: CheckBox
+      name: plotInfo
+    - type: CheckBox
+      name: plotItemScore
+    - type: CheckBox
+      name: plotEmp
+      children:
+      - type: TextBox
+        name: empBins
+        format: number
+        enable: (plotEmp)
+  - type: Label
+    label: 여러 문항 묶음
+    children:
+    - type: ComboBox
+      name: groupMode
+    - type: TextBox
+      name: groupSize
+      format: number
+      enable: (groupMode:chunk)
+    - type: TextBox
+      name: groupSpec
+      format: string
+      width: large
+      enable: (groupMode:custom)
+    - type: CheckBox
+      name: groupTrace
+    - type: CheckBox
+      name: groupInfo
+  - type: Label
+    label: 검사 전체
+    children:
+    - type: CheckBox
+      name: plotTif
+    - type: CheckBox
+      name: plotTcc
+    - type: CheckBox
+      name: plotRxx
+    - type: CheckBox
+      name: plotTheta
+    - type: CheckBox
+      name: plotWright
+- type: CollapseBox
+  label: 저장
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: Output
+      name: thetaOut
+    - type: Output
+      name: seOut
+    - type: Output
+      name: zhOut
+- type: CollapseBox
+  label: 논문용 결과 (APA)
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: apaOut
+      children:
+      - type: TextBox
+        name: apaNum
+        format: number
+        enable: (apaOut)
+...

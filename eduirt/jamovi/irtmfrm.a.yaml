@@ -1,0 +1,118 @@
+---
+name: irtmfrm
+title: 다국면 Rasch 모형
+menuGroup: EduIRT
+version: 1.0.0
+jas: '1.2'
+description:
+  main: TAM::tam.mml.mfr로 다국면 Rasch 모형(MFRM)을 추정한다. 한 행 = 피험자 × 채점자(× 과제) 조합, 열 = 채점 기준 점수. 채점자 엄격성, 국면별 infit·outfit,
+    분리 신뢰도, 편향(상호작용) 분석, 공정 평균.
+  R:
+    dontrun: true
+    usage: irtmfrm(data, person = "student", facets = "rater", items = c("content", "organization", "expression",
+      "mechanics"))
+options:
+- name: data
+  type: Data
+- name: person
+  title: 피험자 ID
+  type: Variable
+  suggested:
+  - nominal
+  permitted:
+  - factor
+  - numeric
+  - id
+  default: null
+- name: facets
+  title: 국면 (채점자·과제 등)
+  type: Variables
+  suggested:
+  - nominal
+  permitted:
+  - factor
+  - numeric
+  default: null
+- name: items
+  title: 채점 기준 (점수)
+  type: Variables
+  suggested:
+  - ordinal
+  - continuous
+  permitted:
+  - numeric
+  default: null
+- name: stepType
+  title: 평정 척도
+  type: List
+  options:
+  - name: rsm
+    title: 공통 척도 (평정척도형)
+  - name: item
+    title: 기준마다 (부분점수형)
+  - name: facet
+    title: 첫 국면마다
+  default: rsm
+- name: inter
+  title: 편향 분석
+  type: List
+  options:
+  - name: none
+    title: 안 함
+  - name: itemFacet
+    title: 채점 기준 × 첫 국면
+  - name: facetFacet
+    title: 첫 국면 × 둘째 국면
+  default: none
+- name: facetFit
+  title: 국면별 측정값·적합도
+  type: Bool
+  default: true
+- name: sepTab
+  title: 분리 지수·신뢰도·동질성 검정
+  type: Bool
+  default: true
+- name: personTab
+  title: 피험자 측정값 요약
+  type: Bool
+  default: true
+- name: interN
+  title: 편향 표시 기준 |t| 이상
+  type: Number
+  min: 0
+  default: 2
+- name: plotWright
+  title: 국면 지도 (Wright map)
+  type: Bool
+  default: true
+- name: plotCat
+  title: 범주 확률 곡선
+  type: Bool
+  default: false
+- name: plotInter
+  title: 편향 그래프
+  type: Bool
+  default: false
+- name: ncycles
+  title: 최대 반복 수
+  type: Integer
+  min: 10
+  max: 100000
+  default: 1000
+- name: thetaOut
+  title: 피험자 측정값 (WLE)
+  type: Output
+- name: fairOut
+  title: 공정 평균 (평균 채점자 기준)
+  type: Output
+- name: apaOut
+  title: 논문용 결과 (APA 표·그림·결과 기술)
+  type: Bool
+  default: false
+- name: apaNum
+  title: 표·그림 시작 번호
+  type: Integer
+  min: 1
+  max: 99
+  default: 1
+...

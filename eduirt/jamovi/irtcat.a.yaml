@@ -1,0 +1,172 @@
+---
+name: irtcat
+title: CAT 시뮬레이션
+menuGroup: EduIRT
+version: 1.0.0
+jas: '1.2'
+description:
+  main: 응답 자료로 문제은행을 보정하고 컴퓨터 적응형 검사(최대 정보·KL·무선 선택, 노출 제어, SE 종료)를 모의 실험한다.
+  R:
+    dontrun: true
+    usage: irtcat(data, items = paste0("item_", sprintf("%02d", 1:20)))
+options:
+- name: data
+  type: Data
+- name: items
+  title: 문항
+  type: Variables
+  suggested:
+  - nominal
+  - ordinal
+  - continuous
+  permitted:
+  - numeric
+- name: itemtype
+  title: 문항 모형
+  type: List
+  options:
+  - name: auto
+    title: 자동 (2PL·GRM)
+  - name: Rasch
+    title: Rasch (1PL·PCM)
+  - name: 2PL
+    title: 2PL
+  - name: 3PL
+    title: 3PL
+  - name: 3PLu
+    title: 3PLu (상한)
+  - name: 4PL
+    title: 4PL
+  - name: graded
+    title: GRM (등급반응)
+  - name: grsm
+    title: GRSM
+  - name: gpcm
+    title: GPCM (일반화)
+  - name: gpcmIRT
+    title: GPCM (IRT 모수화)
+  - name: rsm
+    title: RSM (평정척도)
+  - name: nominal
+    title: 명목반응
+  - name: sequential
+    title: 순차반응
+  - name: Tutz
+    title: Tutz 순차
+  - name: ggum
+    title: GGUM (일반화 전개)
+  - name: ideal
+    title: 이상점
+  - name: monopoly
+    title: 단조 다항
+  default: auto
+- name: itemtypeSpec
+  title: '문항별 모형 (예: 3PL: 1-5)'
+  type: String
+  default: ''
+- name: answerKey
+  title: '정답 키 (예: 3,1,4,2)'
+  type: String
+  default: ''
+- name: nsim
+  title: 가상 피험자 수
+  type: Integer
+  min: 10
+  max: 20000
+  default: 500
+- name: thetaSource
+  title: 피험자 능력
+  type: List
+  options:
+  - name: normal
+    title: 정규분포 N(0, 1)
+  - name: estimated
+    title: 자료의 EAP 추정값
+  - name: grid
+    title: −3 ~ 3 균등 격자
+  default: normal
+- name: select
+  title: 문항 선택
+  type: List
+  options:
+  - name: MI
+    title: 최대 정보 (MI)
+  - name: KL
+    title: KL (사후 가중)
+  - name: random
+    title: 무선
+  default: MI
+- name: randomesque
+  title: 노출 제어 k (1 = 안 함)
+  type: Integer
+  min: 1
+  max: 20
+  default: 1
+- name: startTheta
+  title: 시작 θ
+  type: Number
+  default: 0
+- name: estimator
+  title: 능력 추정
+  type: List
+  options:
+  - name: EAP
+    title: EAP
+  - name: MAP
+    title: MAP
+  default: EAP
+- name: maxItems
+  title: 최대 문항 수
+  type: Integer
+  min: 1
+  max: 500
+  default: 20
+- name: minItems
+  title: 최소 문항 수
+  type: Integer
+  min: 1
+  max: 500
+  default: 5
+- name: seStop
+  title: 종료 기준 SE (0 = 고정 길이)
+  type: Number
+  min: 0
+  max: 2
+  default: 0.3
+- name: seed
+  title: 난수 시드
+  type: Integer
+  default: 1234
+- name: exampleTheta
+  title: 예시 피험자의 참 θ
+  type: Number
+  default: 1
+- name: plotExample
+  title: 예시 피험자의 추정 과정
+  type: Bool
+  default: true
+- name: plotCond
+  title: 능력 구간별 정확도·검사 길이
+  type: Bool
+  default: true
+- name: plotExpo
+  title: 문항 노출률
+  type: Bool
+  default: true
+- name: ncycles
+  title: 최대 반복 수
+  type: Integer
+  min: 10
+  max: 100000
+  default: 2000
+- name: apaOut
+  title: 논문용 결과 (APA 표·그림·결과 기술)
+  type: Bool
+  default: false
+- name: apaNum
+  title: 표·그림 시작 번호
+  type: Integer
+  min: 1
+  max: 99
+  default: 1
+...

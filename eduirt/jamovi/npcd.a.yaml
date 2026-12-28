@@ -1,0 +1,112 @@
+---
+name: npcd
+title: 비모수 인지진단 (소규모)
+menuGroup: EduIRT
+version: 1.0.0
+jas: '1.2'
+description:
+  main: 모형을 추정하지 않고 이상 응답과의 거리로 학생을 분류하는 비모수 인지진단(NPC·가중 NPC·G-NPC). 학생이 적은 학급·학년의 진단 평가용. 동점·판정 여유로 판정 보류를 표시하고,
+    분류 결과로 문항을 점검한다.
+  R:
+    dontrun: true
+    usage: npcd(data, items = paste0("item_", sprintf("%02d", 1:20)), code = "1 0 0 0")
+options:
+- name: data
+  type: Data
+- name: items
+  title: 문항
+  type: Variables
+  suggested:
+  - nominal
+  - ordinal
+  - continuous
+  permitted:
+  - numeric
+- name: cluster
+  title: 학급 (학급 인지요소 지도)
+  type: Variable
+  suggested:
+  - nominal
+  permitted:
+  - factor
+  - numeric
+  default: null
+- name: syntax
+  type: String
+  hidden: true
+  default: ''
+- name: code
+  type: String
+  hidden: true
+  default: ''
+- name: toggle
+  type: Bool
+  hidden: true
+  default: false
+- name: answerKey
+  title: '정답 키 (예: 3,1,4,2)'
+  type: String
+  default: ''
+- name: method
+  title: 분류 방법
+  type: List
+  options:
+  - name: conj
+    title: NPC 결합형 (DINA형)
+  - name: disj
+    title: NPC 이접형 (DINO형)
+  - name: wconj
+    title: 가중 NPC
+  - name: gnpc
+    title: G-NPC
+  default: conj
+- name: hierarchy
+  title: '인지요소 위계 (예: A1 > A2; A2 > A3)'
+  type: String
+  default: ''
+- name: prevTab
+  title: 인지요소 숙달 인원
+  type: Bool
+  default: true
+- name: classTab
+  title: 숙달 프로파일 인원
+  type: Bool
+  default: true
+- name: itemTab
+  title: 문항 점검 (분류 결과로 본 실수·추측)
+  type: Bool
+  default: true
+- name: stuList
+  title: 학생별 판정표
+  type: Bool
+  default: false
+- name: plotPrev
+  title: 인지요소 숙달 그래프
+  type: Bool
+  default: true
+- name: plotCluster
+  title: 학급 인지요소 지도
+  type: Bool
+  default: false
+- name: student
+  title: 학생 보고서 행 (0 = 안 함)
+  type: Integer
+  min: 0
+  default: 0
+- name: profOut
+  title: 숙달 프로파일
+  type: Output
+- name: attOut
+  title: 인지요소 판정 (1 숙달, 0 미숙달, 빈칸 보류)
+  type: Output
+- name: apaOut
+  title: 논문용 결과 (APA 표·그림·결과 기술)
+  type: Bool
+  default: false
+- name: apaNum
+  title: 표·그림 시작 번호
+  type: Integer
+  min: 1
+  max: 99
+  default: 1
+...

@@ -1,0 +1,118 @@
+---
+title: IRT 연계화·동등화
+name: irtlink
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+- type: VariableSupplier
+  persistentItems: true
+  stretchFactor: 1
+  children:
+  - type: TargetLayoutBox
+    label: 문항
+    children:
+    - type: VariablesListBox
+      name: items
+      isTarget: true
+  - type: TargetLayoutBox
+    label: 검사지 (집단)
+    children:
+    - type: VariablesListBox
+      name: form
+      isTarget: true
+      maxItemCount: 1
+  - type: TargetLayoutBox
+    label: 공통 문항 (비우면 자동)
+    children:
+    - type: VariablesListBox
+      name: anchors
+      isTarget: true
+- type: CollapseBox
+  label: 모형
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: ComboBox
+      name: itemtype
+    - type: TextBox
+      name: itemtypeSpec
+      format: string
+      width: largest
+    - type: TextBox
+      name: answerKey
+      format: string
+      width: largest
+    - type: TextBox
+      name: ncycles
+      format: number
+- type: CollapseBox
+  label: 방법
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: concurrent
+    - type: CheckBox
+      name: separate
+    - type: Label
+      label: 연계화 방법
+      children:
+      - type: CheckBox
+        name: linkMethods_mm
+        optionName: linkMethods
+        optionPart: mm
+        enable: (separate)
+      - type: CheckBox
+        name: linkMethods_ms
+        optionName: linkMethods
+        optionPart: ms
+        enable: (separate)
+      - type: CheckBox
+        name: linkMethods_hb
+        optionName: linkMethods
+        optionPart: hb
+        enable: (separate)
+      - type: CheckBox
+        name: linkMethods_sl
+        optionName: linkMethods
+        optionPart: sl
+        enable: (separate)
+    - type: CheckBox
+      name: trueScore
+    - type: CheckBox
+      name: obsScore
+      children:
+      - type: TextBox
+        name: synW
+        format: number
+        enable: (obsScore)
+      - type: CheckBox
+        name: scoreDist
+        enable: (obsScore)
+    - type: CheckBox
+      name: plotTcc
+    - type: CheckBox
+      name: plotEq
+- type: CollapseBox
+  label: 논문용 결과 (APA)
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: apaOut
+      children:
+      - type: TextBox
+        name: apaNum
+        format: number
+        enable: (apaOut)
+...

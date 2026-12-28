@@ -1,0 +1,171 @@
+---
+name: irtexpl
+title: 설명적 IRT
+jrs: '1.1'
+items:
+- name: instructions
+  title: 안내
+  type: Html
+  visible: true
+- name: info
+  title: 모형 정보
+  type: Table
+  clearWith: &id001
+  - items
+  - covs
+  - cluster
+  - modelType
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - design
+  - ncycles
+  columns:
+  - name: name
+    title: ''
+    type: text
+  - name: value
+    title: ''
+    type: text
+  refs:
+  - mirt
+  - ggplot2
+- name: coef
+  title: 효과 추정값
+  type: Table
+  clearWith: *id001
+  columns:
+  - name: term
+    title: 항
+    type: text
+  - name: est
+    title: 추정값
+    type: number
+  - name: se
+    title: SE
+    type: number
+  - name: z
+    title: z
+    type: number
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: rand
+  title: 무선 효과
+  type: Table
+  clearWith: *id001
+  columns:
+  - name: term
+    title: ''
+    type: text
+  - name: var
+    title: 분산
+    type: number
+  - name: lo
+    title: 95% 하한
+    type: number
+  - name: hi
+    title: 95% 상한
+    type: number
+- name: comp
+  title: 기저 모형과 비교
+  type: Table
+  visible: (compare)
+  clearWith:
+  - items
+  - covs
+  - cluster
+  - modelType
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - design
+  - ncycles
+  - compare
+  columns:
+  - name: model
+    title: 모형
+    type: text
+  - name: npar
+    title: 모수 수
+    type: integer
+  - name: ll
+    title: 로그우도
+    type: number
+  - name: aic
+    title: AIC
+    type: number
+  - name: bic
+    title: BIC
+    type: number
+  - name: x2
+    title: χ²
+    type: number
+  - name: df
+    title: df
+    type: integer
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: items
+  title: 문항 모수
+  type: Table
+  clearWith: *id001
+  columns:
+  - name: item
+    title: 문항
+    type: text
+- name: lltmPlot
+  title: Rasch 난이도 vs LLTM 예측 난이도
+  type: Image
+  width: 500
+  height: 380
+  renderFun: .plotLltm
+  visible: (plotLltm)
+  clearWith: *id001
+- name: lrPlot
+  title: 공변인 효과
+  type: Image
+  width: 500
+  height: 380
+  renderFun: .plotLr
+  visible: (plotLr)
+  clearWith: *id001
+- name: apa
+  title: 논문용 결과 (APA 양식)
+  type: Group
+  visible: (apaOut)
+  items:
+  - name: tabs
+    title: ''
+    type: Html
+  - name: cap1
+    title: ''
+    type: Html
+  - name: fig1
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note1
+    title: ''
+    type: Html
+  - name: cap2
+    title: ''
+    type: Html
+  - name: fig2
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note2
+    title: ''
+    type: Html
+  - name: text
+    title: ''
+    type: Html
+...

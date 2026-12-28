@@ -1,0 +1,91 @@
+---
+title: 혼합 IRT (잠재 집단)
+name: irtmix
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+- type: VariableSupplier
+  persistentItems: false
+  stretchFactor: 1
+  children:
+  - type: TargetLayoutBox
+    label: 문항
+    children:
+    - type: VariablesListBox
+      name: items
+      isTarget: true
+- type: CollapseBox
+  label: 모형
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: ComboBox
+      name: itemtype
+    - type: TextBox
+      name: itemtypeSpec
+      format: string
+      width: largest
+    - type: TextBox
+      name: answerKey
+      format: string
+      width: largest
+    - type: TextBox
+      name: nclass
+      format: number
+    - type: CheckBox
+      name: compareK
+    - type: TextBox
+      name: nstarts
+      format: number
+    - type: TextBox
+      name: seed
+      format: number
+    - type: TextBox
+      name: ncycles
+      format: number
+- type: CollapseBox
+  label: 출력
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: classPars
+    - type: CheckBox
+      name: plotProfile
+    - type: CheckBox
+      name: plotTrace
+- type: CollapseBox
+  label: 저장
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: Output
+      name: classOut
+    - type: Output
+      name: postOut
+- type: CollapseBox
+  label: 논문용 결과 (APA)
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: apaOut
+      children:
+      - type: TextBox
+        name: apaNum
+        format: number
+        enable: (apaOut)
+...

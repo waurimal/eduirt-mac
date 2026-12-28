@@ -1,0 +1,303 @@
+---
+name: irtmg
+title: 다집단 IRT·DIF
+jrs: '1.1'
+items:
+- name: instructions
+  title: 안내
+  type: Html
+  visible: true
+- name: info
+  title: 모형 정보
+  type: Table
+  clearWith: &id001
+  - items
+  - group
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - invariance
+  - anchors
+  columns:
+  - name: name
+    title: ''
+    type: text
+  - name: value
+    title: ''
+    type: text
+  refs:
+  - mirt
+  - ggplot2
+- name: inv
+  title: 측정동일성 비교
+  type: Table
+  visible: (compareInv)
+  clearWith: *id001
+  columns:
+  - name: model
+    title: 모형
+    type: text
+  - name: npar
+    title: 모수 수
+    type: integer
+  - name: ll
+    title: 로그우도
+    type: number
+  - name: aic
+    title: AIC
+    type: number
+  - name: bic
+    title: BIC
+    type: number
+  - name: x2
+    title: Δχ²
+    type: number
+  - name: df
+    title: Δdf
+    type: integer
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: latent
+  title: 집단별 잠재 평균·분산
+  type: Table
+  visible: (latentTab)
+  clearWith: *id001
+  columns:
+  - name: group
+    title: 집단
+    type: text
+  - name: dim
+    title: 요인
+    type: text
+  - name: mean
+    title: 평균
+    type: number
+  - name: var
+    title: 분산
+    type: number
+- name: pars
+  title: 집단별 문항 모수
+  type: Table
+  visible: (groupParsTab)
+  clearWith:
+  - items
+  - group
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - invariance
+  - anchors
+  - parType
+  columns:
+  - name: group
+    title: 집단
+    type: text
+  - name: item
+    title: 문항
+    type: text
+- name: dif
+  title: DIF 검정 (우도비)
+  type: Table
+  visible: (dif)
+  clearWith:
+  - items
+  - group
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - invariance
+  - anchors
+  - dif
+  - difPars
+  - difScheme
+  - padjust
+  columns:
+  - name: item
+    title: 문항
+    type: text
+  - name: aic
+    title: ΔAIC
+    type: number
+  - name: sabic
+    title: ΔSABIC
+    type: number
+  - name: bic
+    title: ΔBIC
+    type: number
+  - name: x2
+    title: χ²
+    type: number
+  - name: df
+    title: df
+    type: integer
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+  - name: padj
+    title: 보정 p
+    type: number
+    format: zto,pvalue
+  - name: flag
+    title: 판정
+    type: text
+- name: drfItem
+  title: 문항별 DRF (sDIF·uDIF)
+  type: Table
+  visible: (drf)
+  clearWith: *id001
+  columns:
+  - name: item
+    title: 문항
+    type: text
+  - name: sdif
+    title: sDIF
+    type: number
+  - name: udif
+    title: uDIF
+    type: number
+  - name: ddif
+    title: dDIF
+    type: number
+- name: drfTest
+  title: 검사 수준 DTF
+  type: Table
+  visible: (drf)
+  clearWith: *id001
+  columns:
+  - name: stat
+    title: ''
+    type: text
+  - name: value
+    title: 값
+    type: number
+- name: sib
+  title: SIBTEST
+  type: Table
+  visible: (sibtest)
+  clearWith:
+  - items
+  - group
+  columns:
+  - name: item
+    title: 문항
+    type: text
+  - name: type
+    title: 종류
+    type: text
+  - name: beta
+    title: β
+    type: number
+  - name: x2
+    title: χ²
+    type: number
+  - name: df
+    title: df
+    type: integer
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+  refs:
+  - sibtest
+- name: groupTrace
+  title: 집단별 문항특성곡선
+  type: Array
+  visible: (plotGroupTrace)
+  template:
+    title: ($key)
+    type: Image
+    width: 500
+    height: 380
+    renderFun: .plotGroupTrace
+    clearWith:
+    - items
+    - group
+    - code
+    - toggle
+    - itemtype
+    - itemtypeSpec
+    - answerKey
+    - method
+    - quadpts
+    - tol
+    - ncycles
+    - se
+    - setype
+    - invariance
+    - anchors
+    - dif
+    - difPars
+    - difScheme
+    - padjust
+    - plotWhich
+- name: groupTcc
+  title: 집단별 검사특성곡선
+  type: Image
+  width: 500
+  height: 380
+  renderFun: .plotGroupTcc
+  visible: (plotGroupTcc)
+  clearWith: *id001
+- name: apa
+  title: 논문용 결과 (APA 양식)
+  type: Group
+  visible: (apaOut)
+  items:
+  - name: tabs
+    title: ''
+    type: Html
+  - name: cap1
+    title: ''
+    type: Html
+  - name: fig1
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note1
+    title: ''
+    type: Html
+  - name: cap2
+    title: ''
+    type: Html
+  - name: fig2
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note2
+    title: ''
+    type: Html
+  - name: text
+    title: ''
+    type: Html
+...

@@ -1,0 +1,188 @@
+---
+name: cdm
+title: 인지진단 모형
+menuGroup: EduIRT
+version: 1.0.0
+jas: '1.2'
+description:
+  main: GDINA 패키지로 인지진단 모형(G-DINA, DINA, DINO, A-CDM, LLM, R-RUM)을 추정한다. 부분 점수 문항은 순차 모형. Q행렬 입력, 인지요소 숙달률·잠재 집단,
+    분류 정확도, 절대 적합도, Q행렬 타당화, 문항별 모형 선택, 모형 비교, 인지요소 위계·고차 모형, DIF(CDM 패키지), 학급·학생 진단 보고.
+  R:
+    dontrun: true
+    usage: cdm(data, items = paste0("item_", sprintf("%02d", 1:20)), code = "1 0 0 0")
+options:
+- name: data
+  type: Data
+- name: items
+  title: 문항
+  type: Variables
+  suggested:
+  - nominal
+  - ordinal
+  - continuous
+  permitted:
+  - numeric
+- name: group
+  title: 집단 (DIF)
+  type: Variable
+  suggested:
+  - nominal
+  permitted:
+  - factor
+  - numeric
+  default: null
+- name: cluster
+  title: 학급 (학급 인지요소 지도)
+  type: Variable
+  suggested:
+  - nominal
+  permitted:
+  - factor
+  - numeric
+  default: null
+- name: syntax
+  type: String
+  hidden: true
+  default: ''
+- name: code
+  type: String
+  hidden: true
+  default: ''
+- name: toggle
+  type: Bool
+  hidden: true
+  default: false
+- name: answerKey
+  title: '정답 키 (예: 3,1,4,2)'
+  type: String
+  default: ''
+- name: model
+  title: 모형 (모든 문항)
+  type: List
+  options:
+  - name: GDINA
+    title: G-DINA (일반)
+  - name: DINA
+    title: DINA (비보상)
+  - name: DINO
+    title: DINO (보상)
+  - name: ACDM
+    title: A-CDM (가산)
+  - name: LLM
+    title: LLM (선형 로짓)
+  - name: RRUM
+    title: R-RUM
+  default: GDINA
+- name: modelSpec
+  title: '문항별 모형 (예: DINA: 1-12)'
+  type: String
+  default: ''
+- name: attDist
+  title: 인지요소 분포
+  type: List
+  options:
+  - name: saturated
+    title: 포화
+  - name: higher.order
+    title: 고차 (일반 능력)
+  - name: independent
+    title: 인지요소 독립
+  default: saturated
+- name: hierarchy
+  title: '인지요소 위계 (예: A1 > A2; A2 > A3)'
+  type: String
+  default: ''
+- name: mono
+  title: 단조성 제약
+  type: Bool
+  default: false
+- name: absFit
+  title: 절대 적합도 (M2·RMSEA2·SRMSR)
+  type: Bool
+  default: true
+- name: parType
+  title: 문항 모수
+  type: List
+  options:
+  - name: auto
+    title: 자동
+  - name: prob
+    title: 잠재 집단별 정답 확률
+  - name: delta
+    title: δ (G-DINA 효과)
+  default: auto
+- name: prevTab
+  title: 인지요소 숙달률
+  type: Bool
+  default: true
+- name: classTab
+  title: 잠재 집단(숙달 프로파일) 비율
+  type: Bool
+  default: true
+- name: accTab
+  title: 분류 정확도·일관성
+  type: Bool
+  default: true
+- name: itemFit
+  title: 문항 적합도
+  type: Bool
+  default: false
+- name: qval
+  title: Q행렬 타당화 (PVAF)
+  type: Bool
+  default: false
+- name: qvalEps
+  title: PVAF 기준
+  type: Number
+  min: 0.5
+  max: 1
+  default: 0.95
+- name: itemModel
+  title: 문항별 모형 선택 (Wald)
+  type: Bool
+  default: false
+- name: compareModels
+  title: 모형 비교 (여섯 모형)
+  type: Bool
+  default: false
+- name: dif
+  title: DIF (집단 변수 필요)
+  type: Bool
+  default: false
+- name: plotPrev
+  title: 인지요소 숙달률 그래프
+  type: Bool
+  default: true
+- name: plotItem
+  title: 문항별 정답 확률 그래프
+  type: Bool
+  default: false
+- name: plotCluster
+  title: 학급 인지요소 지도
+  type: Bool
+  default: false
+- name: student
+  title: 학생 보고서 행 (0 = 안 함)
+  type: Integer
+  min: 0
+  default: 0
+- name: probOut
+  title: 인지요소 숙달 확률
+  type: Output
+- name: profOut
+  title: 숙달 프로파일 (MAP)
+  type: Output
+- name: countOut
+  title: 숙달 인지요소 수
+  type: Output
+- name: apaOut
+  title: 논문용 결과 (APA 표·그림·결과 기술)
+  type: Bool
+  default: false
+- name: apaNum
+  title: 표·그림 시작 번호
+  type: Integer
+  min: 1
+  max: 99
+  default: 1
+...

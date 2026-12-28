@@ -1,0 +1,144 @@
+---
+refs:
+    yanMst:
+        type: 'book'
+        author: Yan, D., von Davier, A. A., & Lewis, C. (Eds.)
+        year: 2014
+        title: 'Computerized multistage testing: Theory and applications'
+        publisher: CRC Press
+
+    mirt:
+        type: 'article'
+        author: Chalmers, R. P.
+        year: 2012
+        title: 'mirt: A multidimensional item response theory package for the R environment'
+        publisher: Journal of Statistical Software, 48(6), 1-29
+        url: https://doi.org/10.18637/jss.v048.i06
+
+    TAM:
+        type: 'software'
+        author: Robitzsch, A., Kiefer, T., & Wu, M.
+        year: 2024
+        title: 'TAM: Test Analysis Modules'
+        publisher: '[R package]. Retrieved from https://cran.r-project.org/package=TAM'
+        url: https://cran.r-project.org/package=TAM
+
+    eRm:
+        type: 'article'
+        author: Mair, P., & Hatzinger, R.
+        year: 2007
+        title: 'Extended Rasch modeling: The eRm package for the application of IRT models in R'
+        publisher: Journal of Statistical Software, 20(9), 1-20
+        url: https://doi.org/10.18637/jss.v020.i09
+
+    psychotools:
+        type: 'software'
+        author: Zeileis, A., Strobl, C., Wickelmaier, F., Komboz, B., Kopf, J., Schneider, L., & Debelak, R.
+        year: 2023
+        title: 'psychotools: Infrastructure for Psychometric Modeling'
+        publisher: '[R package]. Retrieved from https://cran.r-project.org/package=psychotools'
+        url: https://cran.r-project.org/package=psychotools
+
+    GDINA:
+        type: 'article'
+        author: Ma, W., & de la Torre, J.
+        year: 2020
+        title: 'GDINA: An R package for cognitive diagnosis modeling'
+        publisher: Journal of Statistical Software, 93(14), 1-26
+        url: https://doi.org/10.18637/jss.v093.i14
+
+    CDM:
+        type: 'article'
+        author: George, A. C., Robitzsch, A., Kiefer, T., Groß, J., & Ünlü, A.
+        year: 2016
+        title: The R package CDM for cognitive diagnosis models
+        publisher: Journal of Statistical Software, 74(2), 1-24
+        url: https://doi.org/10.18637/jss.v074.i02
+
+    ggplot2:
+        type: 'book'
+        author: Wickham, H.
+        year: 2016
+        title: 'ggplot2: Elegant Graphics for Data Analysis'
+        publisher: Springer-Verlag New York
+        url: https://ggplot2.tidyverse.org
+
+    maydeu:
+        type: 'article'
+        author: Maydeu-Olivares, A., & Joe, H.
+        year: 2006
+        title: Limited information goodness-of-fit testing in multidimensional contingency tables
+        publisher: Psychometrika, 71(4), 713-732
+
+    sibtest:
+        type: 'article'
+        author: Shealy, R., & Stout, W.
+        year: 1993
+        title: A model-based standardization approach that separates true bias/DIF from group ability differences and detects test bias/DTF as well as item bias/DIF
+        publisher: Psychometrika, 58(2), 159-194
+
+    kolenBrennan:
+        type: 'book'
+        author: Kolen, M. J., & Brennan, R. L.
+        year: 2014
+        title: 'Test Equating, Scaling, and Linking: Methods and Practices (3rd ed.)'
+        publisher: Springer
+
+    andersen:
+        type: 'article'
+        author: Andersen, E. B.
+        year: 1973
+        title: A goodness of fit test for the Rasch model
+        publisher: Psychometrika, 38(1), 123-140
+
+    wrightMasters:
+        type: 'book'
+        author: Wright, B. D., & Masters, G. N.
+        year: 1982
+        title: Rating Scale Analysis
+        publisher: MESA Press
+
+    linacre:
+        type: 'book'
+        author: Linacre, J. M.
+        year: 1989
+        title: Many-Facet Rasch Measurement
+        publisher: MESA Press
+
+    gdina:
+        type: 'article'
+        author: de la Torre, J.
+        year: 2011
+        title: The generalized DINA model framework
+        publisher: Psychometrika, 76(2), 179-199
+
+    pvaf:
+        type: 'article'
+        author: de la Torre, J., & Chiu, C.-Y.
+        year: 2016
+        title: A general method of empirical Q-matrix validation
+        publisher: Psychometrika, 81(2), 253-273
+
+    seqgdina:
+        type: 'article'
+        author: Ma, W., & de la Torre, J.
+        year: 2016
+        title: A sequential cognitive diagnosis model for polytomous responses
+        publisher: British Journal of Mathematical and Statistical Psychology, 69(3), 253-275
+        url: https://doi.org/10.1111/bmsp.12070
+
+    npc:
+        type: 'article'
+        author: Chiu, C.-Y., & Douglas, J.
+        year: 2013
+        title: 'A nonparametric approach to cognitive diagnosis by proximity to ideal response patterns'
+        publisher: Journal of Classification, 30(2), 225-250
+        url: https://doi.org/10.1007/s00357-013-9132-9
+
+    gnpc:
+        type: 'article'
+        author: Chiu, C.-Y., Sun, Y., & Bian, Y.
+        year: 2018
+        title: 'Cognitive diagnosis for small educational programs: The general nonparametric classification method'
+        publisher: Psychometrika, 83(2), 355-375
+        url: https://doi.org/10.1007/s11336-017-9595-4

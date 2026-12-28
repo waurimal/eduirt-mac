@@ -1,0 +1,146 @@
+---
+name: irtexpl
+title: 설명적 IRT
+menuGroup: EduIRT
+version: 1.0.0
+jas: '1.2'
+description:
+  main: 피험자 공변인으로 능력을 설명하는 잠재 회귀, 문항 특성으로 난이도를 설명하는 LLTM, 군집 무선 절편을 넣은 다층 IRT(mixedmirt).
+  R:
+    dontrun: true
+    usage: irtexpl(data, items = paste0("item_", sprintf("%02d", 1:20)), covs = "x")
+options:
+- name: data
+  type: Data
+- name: items
+  title: 문항
+  type: Variables
+  suggested:
+  - nominal
+  - ordinal
+  - continuous
+  permitted:
+  - numeric
+- name: covs
+  title: 피험자 공변인
+  type: Variables
+  suggested:
+  - continuous
+  - nominal
+  - ordinal
+  permitted:
+  - numeric
+  - factor
+  default: null
+- name: cluster
+  title: 군집 (학급·학교)
+  type: Variable
+  suggested:
+  - nominal
+  permitted:
+  - factor
+  - numeric
+  default: null
+- name: modelType
+  title: 모형
+  type: List
+  options:
+  - name: lr
+    title: 잠재 회귀 (θ ~ 공변인)
+  - name: lltm
+    title: LLTM (문항 특성)
+  - name: ml
+    title: 다층 (무선 절편)
+  default: lr
+- name: itemtype
+  title: 문항 모형
+  type: List
+  options:
+  - name: auto
+    title: 자동 (2PL·GRM)
+  - name: Rasch
+    title: Rasch (1PL·PCM)
+  - name: 2PL
+    title: 2PL
+  - name: 3PL
+    title: 3PL
+  - name: 3PLu
+    title: 3PLu (상한)
+  - name: 4PL
+    title: 4PL
+  - name: graded
+    title: GRM (등급반응)
+  - name: grsm
+    title: GRSM
+  - name: gpcm
+    title: GPCM (일반화)
+  - name: gpcmIRT
+    title: GPCM (IRT 모수화)
+  - name: rsm
+    title: RSM (평정척도)
+  - name: nominal
+    title: 명목반응
+  - name: sequential
+    title: 순차반응
+  - name: Tutz
+    title: Tutz 순차
+  - name: ggum
+    title: GGUM (일반화 전개)
+  - name: ideal
+    title: 이상점
+  - name: monopoly
+    title: 단조 다항
+  default: auto
+- name: itemtypeSpec
+  title: '문항별 모형 (예: 3PL: 1-5)'
+  type: String
+  default: ''
+- name: answerKey
+  title: '정답 키 (예: 3,1,4,2)'
+  type: String
+  default: ''
+- name: design
+  title: 문항 특성 (특성 = 값)
+  type: String
+  default: ''
+- name: compare
+  title: 기저 모형과 비교
+  type: Bool
+  default: true
+- name: plotLltm
+  title: Rasch 난이도 vs LLTM 예측 난이도
+  type: Bool
+  default: true
+- name: plotLr
+  title: 공변인 효과 그래프
+  type: Bool
+  default: false
+- name: code
+  type: String
+  hidden: true
+  default: ''
+- name: toggle
+  type: Bool
+  hidden: true
+  default: false
+- name: syntax
+  type: String
+  hidden: true
+  default: ''
+- name: ncycles
+  title: 최대 반복 수
+  type: Integer
+  min: 10
+  max: 100000
+  default: 2000
+- name: apaOut
+  title: 논문용 결과 (APA 표·그림·결과 기술)
+  type: Bool
+  default: false
+- name: apaNum
+  title: 표·그림 시작 번호
+  type: Integer
+  min: 1
+  max: 99
+  default: 1
+...

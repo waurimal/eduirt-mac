@@ -1,0 +1,128 @@
+---
+name: irtrasch
+title: Rasch 분석 (추정 방식 비교)
+menuGroup: EduIRT
+version: 1.0.0
+jas: '1.2'
+description:
+  main: Rasch 계열 모형(이분 Rasch·PCM·RSM)을 조건부(CMLE, eRm)·주변(MMLE, TAM)·결합(JMLE, TAM) 최대우도로 추정해 나란히 비교하고, infit·outfit,
+    분리 신뢰도, Andersen 우도비 검정을 제공한다.
+  R:
+    dontrun: true
+    usage: irtrasch(data, items = paste0("item_", sprintf("%02d", 1:20)))
+options:
+- name: data
+  type: Data
+- name: items
+  title: 문항
+  type: Variables
+  suggested:
+  - nominal
+  - ordinal
+  - continuous
+  permitted:
+  - numeric
+- name: answerKey
+  title: '정답 키 (예: 3,1,4,2)'
+  type: String
+  default: ''
+- name: model
+  title: 모형
+  type: List
+  options:
+  - name: auto
+    title: 자동 (Rasch·PCM)
+  - name: pcm
+    title: 부분점수모형 (PCM)
+  - name: rsm
+    title: 평정척도모형 (RSM)
+  default: auto
+- name: methods
+  title: 추정 방식
+  type: NMXList
+  options:
+  - name: cml
+    title: CMLE (조건부, eRm)
+  - name: mml
+    title: MMLE (주변, TAM)
+  - name: jml
+    title: JMLE (결합, TAM)
+  default:
+  - cml
+  - mml
+  - jml
+- name: thresholds
+  title: 범주 문턱 (다분)
+  type: Bool
+  default: true
+- name: fitMethod
+  title: 적합도·신뢰도 기준 추정
+  type: List
+  options:
+  - name: cml
+    title: CMLE
+  - name: mml
+    title: MMLE
+  default: cml
+- name: itemfit
+  title: 문항 적합도 (infit·outfit)
+  type: Bool
+  default: true
+- name: sepRel
+  title: 분리 지수·분리 신뢰도
+  type: Bool
+  default: true
+- name: lrTest
+  title: Andersen 우도비 검정 (CMLE)
+  type: Bool
+  default: false
+- name: lrSplit
+  title: 집단 나누기
+  type: List
+  options:
+  - name: median
+    title: 원점수 중앙값
+  - name: mean
+    title: 원점수 평균
+  - name: var
+    title: 변수로
+  default: median
+- name: splitVar
+  title: 나눌 변수
+  type: Variable
+  suggested:
+  - nominal
+  permitted:
+  - factor
+  - numeric
+  default: null
+- name: waldTest
+  title: 문항별 Wald 검정 (CMLE)
+  type: Bool
+  default: false
+- name: plotCompare
+  title: 추정 방식별 난이도 비교
+  type: Bool
+  default: true
+- name: plotLR
+  title: 두 집단 난이도 비교 그래프
+  type: Bool
+  default: false
+- name: plotWright
+  title: 문항-피험자 지도 (Wright map)
+  type: Bool
+  default: false
+- name: wleOut
+  title: 능력 추정값 (WLE)
+  type: Output
+- name: apaOut
+  title: 논문용 결과 (APA 표·그림·결과 기술)
+  type: Bool
+  default: false
+- name: apaNum
+  title: 표·그림 시작 번호
+  type: Integer
+  min: 1
+  max: 99
+  default: 1
+...

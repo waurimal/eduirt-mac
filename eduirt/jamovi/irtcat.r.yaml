@@ -1,0 +1,176 @@
+---
+name: irtcat
+title: CAT 시뮬레이션
+jrs: '1.1'
+items:
+- name: instructions
+  title: 안내
+  type: Html
+  visible: true
+- name: bank
+  title: 문제은행
+  type: Table
+  clearWith:
+  - items
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - ncycles
+  columns:
+  - name: name
+    title: ''
+    type: text
+  - name: value
+    title: ''
+    type: text
+  refs:
+  - mirt
+  - ggplot2
+- name: summ
+  title: CAT 결과 요약
+  type: Table
+  clearWith: &id001
+  - items
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - ncycles
+  - nsim
+  - thetaSource
+  - select
+  - randomesque
+  - startTheta
+  - estimator
+  - maxItems
+  - minItems
+  - seStop
+  - seed
+  columns:
+  - name: name
+    title: ''
+    type: text
+  - name: cat
+    title: CAT
+    type: number
+  - name: fixed
+    title: 무선 고정형 (같은 길이)
+    type: number
+  - name: full
+    title: 전체 문항
+    type: number
+- name: cond
+  title: 능력 구간별 결과
+  type: Table
+  clearWith: *id001
+  columns:
+  - name: bin
+    title: θ 구간
+    type: text
+  - name: n
+    title: N
+    type: integer
+  - name: len
+    title: 평균 문항 수
+    type: number
+  - name: bias
+    title: 편향
+    type: number
+  - name: rmse
+    title: RMSE
+    type: number
+  - name: se
+    title: 평균 SE
+    type: number
+- name: expo
+  title: 문항 노출률
+  type: Table
+  clearWith: *id001
+  columns:
+  - name: item
+    title: 문항
+    type: text
+  - name: rate
+    title: 노출률
+    type: number
+  - name: a
+    title: a
+    type: number
+  - name: b
+    title: b (평균)
+    type: number
+- name: exPlot
+  title: 예시 피험자의 추정 과정
+  type: Image
+  width: 600
+  height: 380
+  renderFun: .plotExample
+  visible: (plotExample)
+  clearWith:
+  - items
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - ncycles
+  - nsim
+  - thetaSource
+  - select
+  - randomesque
+  - startTheta
+  - estimator
+  - maxItems
+  - minItems
+  - seStop
+  - seed
+  - exampleTheta
+- name: condPlot
+  title: 능력 구간별 정확도·검사 길이
+  type: Image
+  width: 650
+  height: 380
+  renderFun: .plotCond
+  visible: (plotCond)
+  clearWith: *id001
+- name: expoPlot
+  title: 문항 노출률
+  type: Image
+  width: 650
+  height: 380
+  renderFun: .plotExpo
+  visible: (plotExpo)
+  clearWith: *id001
+- name: apa
+  title: 논문용 결과 (APA 양식)
+  type: Group
+  visible: (apaOut)
+  items:
+  - name: tabs
+    title: ''
+    type: Html
+  - name: cap1
+    title: ''
+    type: Html
+  - name: fig1
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note1
+    title: ''
+    type: Html
+  - name: cap2
+    title: ''
+    type: Html
+  - name: fig2
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note2
+    title: ''
+    type: Html
+  - name: text
+    title: ''
+    type: Html
+...

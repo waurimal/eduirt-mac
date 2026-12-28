@@ -1,0 +1,243 @@
+---
+name: irtlink
+title: IRT 연계화·동등화
+jrs: '1.1'
+items:
+- name: instructions
+  title: 안내
+  type: Html
+  visible: true
+- name: info
+  title: 설계
+  type: Table
+  clearWith: &id001
+  - items
+  - form
+  - anchors
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - ncycles
+  columns:
+  - name: name
+    title: ''
+    type: text
+  - name: value
+    title: ''
+    type: text
+  refs:
+  - mirt
+  - ggplot2
+- name: conc
+  title: '동시 추정: 검사지 집단의 잠재 분포'
+  type: Table
+  visible: (concurrent)
+  clearWith: *id001
+  columns:
+  - name: form
+    title: 검사지
+    type: text
+  - name: mean
+    title: 평균
+    type: number
+  - name: sd
+    title: SD
+    type: number
+- name: consts
+  title: '연계화 상수 (새 검사지 → 기준 척도: θ* = Aθ + B)'
+  type: Table
+  visible: (separate)
+  clearWith:
+  - items
+  - form
+  - anchors
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - ncycles
+  - linkMethods
+  columns:
+  - name: method
+    title: 방법
+    type: text
+  - name: A
+    title: A
+    type: number
+  - name: B
+    title: B
+    type: number
+- name: anch
+  title: 공통 문항 모수 (분리 추정)
+  type: Table
+  visible: (separate)
+  clearWith: *id001
+  columns:
+  - name: item
+    title: 문항
+    type: text
+  - name: a_ref
+    title: a
+    type: number
+    superTitle: 기준
+  - name: b_ref
+    title: b
+    type: number
+    superTitle: 기준
+  - name: a_new
+    title: a
+    type: number
+    superTitle: 새 검사지
+  - name: b_new
+    title: b
+    type: number
+    superTitle: 새 검사지
+  - name: a_sl
+    title: a
+    type: number
+    superTitle: 새 → 기준 (SL)
+  - name: b_sl
+    title: b
+    type: number
+    superTitle: 새 → 기준 (SL)
+- name: pars
+  title: 문항 모수 (기준 척도, 동시 추정)
+  type: Table
+  visible: (concurrent)
+  clearWith: *id001
+  columns:
+  - name: item
+    title: 문항
+    type: text
+  - name: forms
+    title: 검사지
+    type: text
+- name: eqtab
+  title: 동등화표 (새 검사지 → 기준 검사지)
+  type: Table
+  visible: (trueScore || obsScore)
+  clearWith:
+  - items
+  - form
+  - anchors
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - ncycles
+  - synW
+  columns:
+  - name: x
+    title: 새 검사지 점수
+    type: integer
+  - name: theta
+    title: θ
+    type: number
+    superTitle: 진점수 동등화
+    visible: (trueScore)
+  - name: y
+    title: 기준 등가 점수
+    type: number
+    superTitle: 진점수 동등화
+    visible: (trueScore)
+  - name: fx
+    title: 점수 확률 f(x)
+    type: number
+    superTitle: 관찰점수 동등화
+    visible: (obsScore)
+  - name: yo
+    title: 기준 등가 점수
+    type: number
+    superTitle: 관찰점수 동등화
+    visible: (obsScore)
+  refs:
+  - kolenBrennan
+- name: dist
+  title: 점수 분포 요약 (합성 집단, IRT 모형 기반)
+  type: Table
+  visible: (obsScore && scoreDist)
+  clearWith:
+  - items
+  - form
+  - anchors
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - ncycles
+  - synW
+  columns:
+  - name: score
+    title: 점수
+    type: text
+  - name: mean
+    title: 평균
+    type: number
+  - name: sd
+    title: SD
+    type: number
+  - name: skew
+    title: 왜도
+    type: number
+  - name: kurt
+    title: 첨도
+    type: number
+- name: tccPlot
+  title: 검사특성곡선
+  type: Image
+  width: 500
+  height: 380
+  renderFun: .plotTcc
+  visible: (plotTcc)
+  clearWith: *id001
+- name: eqPlot
+  title: 동등화 함수
+  type: Image
+  width: 500
+  height: 380
+  renderFun: .plotEq
+  visible: (plotEq)
+  clearWith:
+  - items
+  - form
+  - anchors
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - ncycles
+  - synW
+  - trueScore
+  - obsScore
+- name: apa
+  title: 논문용 결과 (APA 양식)
+  type: Group
+  visible: (apaOut)
+  items:
+  - name: tabs
+    title: ''
+    type: Html
+  - name: cap1
+    title: ''
+    type: Html
+  - name: fig1
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note1
+    title: ''
+    type: Html
+  - name: cap2
+    title: ''
+    type: Html
+  - name: fig2
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note2
+    title: ''
+    type: Html
+  - name: text
+    title: ''
+    type: Html
+...

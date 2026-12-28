@@ -1,0 +1,225 @@
+---
+title: 문항반응이론 (EduIRT)
+name: eduirt
+version: 1.0.0
+jms: '1.0'
+authors:
+  - 곽현석
+maintainer: 곽현석
+date: '2026-12-06'
+type: R
+description: >-
+  mirt 기반 문항반응이론(IRT) 모듈. 모형은 요인 상자에 문항을 끌어 넣는 인터랙티브 방식과 mirt.model 문법을 쓰는
+  syntax 방식으로 만든다. 일차원·다차원(확인적·탐색적)·이중요인 모형, 이분·다분 문항 모형 17종, 적합도(M2, 문항·피험자
+  적합도, 지역 의존성), 신뢰도, 능력 추정(EAP·MAP·ML·WLE·합산점수·유의측정값)과 저장, 각종 정보·특성 곡선,
+  다집단 IRT와 DIF(우도비·DRF·SIBTEST), 설명적 IRT(잠재 회귀·LLTM·다층), 혼합 IRT, 연계화·동등화, CAT·MST 시뮬레이션, Wald 검정·부트스트랩, 모형 비교를 제공한다. 1.4.0부터 Rasch 추정 방식 비교(CMLE·MMLE·JMLE, eRm·TAM), 다국면 Rasch 모형(TAM), 인지진단 모형(GDINA·CDM), 결측 응답 처리, testlet·two-tier 모형을 더했다. 1.5.0부터 모든 분석 끝에 논문용 결과(APA 양식 표·그림과 결과 기술 초안)를 만든다. 1.6.0부터 소규모 학급·학년용 비모수 인지진단(NPC·가중 NPC·G-NPC)을 더했다.
+analyses:
+  - title: IRT 분석 (인터랙티브)
+    name: irtint
+    ns: eduirt
+    category: analyses
+    menuGroup: EduIRT
+    menuSubgroup: 모형 추정
+    menuTitle: IRT 분석 (인터랙티브)
+    menuSubtitle: 요인 상자로 모형 구성
+    description: >-
+      문항을 요인 상자에 끌어 넣어 일차원·다차원(확인적·탐색적)·이중요인 IRT 모형을 mirt로 추정한다.
+  - title: IRT 분석 (syntax)
+    name: irtsyn
+    ns: eduirt
+    category: analyses
+    menuGroup: EduIRT
+    menuSubgroup: 모형 추정
+    menuTitle: IRT 분석 (syntax)
+    menuSubtitle: mirt.model 문법으로 모형 구성
+    description: >-
+      mirt.model 문법(F1 = 1-10, COV, CONSTRAIN, PRIOR, FIXED, START 등)으로 모형을 직접 써서 mirt로 추정한다.
+  - title: 다집단 IRT·DIF
+    name: irtmg
+    ns: eduirt
+    category: analyses
+    menuGroup: EduIRT
+    menuSubgroup: 집단 비교
+    menuTitle: 다집단 IRT·DIF
+    menuSubtitle: 측정동일성·DIF·DRF·SIBTEST
+    description: >-
+      mirt::multipleGroup으로 집단 간 측정동일성을 비교하고 DIF(우도비)·DRF/DTF·SIBTEST로 차별기능문항을 찾는다.
+  - title: 설명적 IRT
+    name: irtexpl
+    ns: eduirt
+    category: analyses
+    menuGroup: EduIRT
+    menuSubgroup: 설명·혼합 모형
+    menuTitle: 설명적 IRT
+    menuSubtitle: 잠재 회귀 · LLTM · 다층
+    description: >-
+      피험자 공변인으로 능력을 설명하는 잠재 회귀, 문항 특성으로 난이도를 설명하는 LLTM, 군집 무선 절편을 넣은 다층 IRT.
+  - title: 혼합 IRT (잠재 집단)
+    name: irtmix
+    ns: eduirt
+    category: analyses
+    menuGroup: EduIRT
+    menuSubgroup: 설명·혼합 모형
+    menuTitle: 혼합 IRT (잠재 집단)
+    menuSubtitle: 문항 모수가 다른 잠재 집단
+    description: >-
+      multipleGroup(dentype = mixture-K)로 문항 모수가 다른 잠재 집단을 찾고 집단 수를 비교한다.
+  - title: IRT 연계화·동등화
+    name: irtlink
+    ns: eduirt
+    category: analyses
+    menuGroup: EduIRT
+    menuSubgroup: 집단 비교
+    menuTitle: IRT 연계화·동등화
+    menuSubtitle: 공통 문항 설계 · 진점수·관찰점수 동등화
+    description: >-
+      동시 추정, 분리 추정 후 Mean/Mean·Mean/Sigma·Haebara·Stocking-Lord 척도 연계화, IRT 진점수·관찰점수 동등화.
+  - title: CAT 시뮬레이션
+    name: irtcat
+    ns: eduirt
+    category: analyses
+    menuGroup: EduIRT
+    menuSubgroup: 응용
+    menuTitle: CAT 시뮬레이션
+    menuSubtitle: 적응형 검사 모의 실험
+    description: >-
+      문제은행을 보정하고 최대 정보·KL·무선 선택, 노출 제어, SE 종료 규칙으로 컴퓨터 적응형 검사를 모의 실험한다.
+  - title: MST 시뮬레이션
+    name: irtmst
+    ns: eduirt
+    category: analyses
+    menuGroup: EduIRT
+    menuSubgroup: 응용
+    menuTitle: MST 시뮬레이션
+    menuSubtitle: 단계적 적응형 검사 모의 실험
+    description: >-
+      문제은행에서 모듈을 조립하고 라우팅 규칙에 따라 단계적 적응형 검사(1-3, 1-3-3 등)를 모의 실시해 CAT·고정형 검사와 비교한다.
+  - title: IRT 모형 비교 (mirt)
+    name: irtcompare
+    ns: eduirt
+    category: analyses
+    menuGroup: EduIRT
+    menuSubgroup: 모형 비교
+    menuTitle: IRT 모형 비교
+    menuSubtitle: 1·2·3PL / PCM·GPCM·GRM
+    description: >-
+      이분(1PL·2PL·3PL) 또는 다분(PCM·GPCM·GRM) 모형을 한꺼번에 추정해 AIC·BIC·우도비 검정으로 비교한다.
+  - title: Rasch 분석 (추정 방식 비교)
+    name: irtrasch
+    ns: eduirt
+    category: analyses
+    menuGroup: EduIRT
+    menuSubgroup: Rasch 모형
+    menuTitle: Rasch 분석
+    menuSubtitle: CMLE·MMLE·JMLE 비교 · Andersen 검정
+    description: >-
+      이분 Rasch·PCM·RSM을 조건부(eRm)·주변(TAM)·결합(TAM) 최대우도로 추정해 비교하고 infit·outfit, 분리 신뢰도, Andersen 우도비 검정을 제공한다.
+  - title: 다국면 Rasch 모형
+    name: irtmfrm
+    ns: eduirt
+    category: analyses
+    menuGroup: EduIRT
+    menuSubgroup: Rasch 모형
+    menuTitle: 다국면 Rasch 모형
+    menuSubtitle: 채점자 엄격성 · 편향 · 공정 평균
+    description: >-
+      TAM으로 다국면 Rasch 모형을 추정해 채점자 엄격성, 국면별 적합도, 분리 신뢰도, 상호작용(편향), 공정 평균을 구한다.
+  - title: 인지진단 모형
+    name: cdm
+    ns: eduirt
+    category: analyses
+    menuGroup: EduIRT
+    menuSubgroup: 인지진단
+    menuTitle: 인지진단 모형
+    menuSubtitle: Q행렬 · G-DINA·DINA·DINO·A-CDM·LLM·R-RUM
+    description: >-
+      Q행렬로 인지진단 모형(부분 점수 문항은 순차 G-DINA)을 추정해 인지요소 숙달 확률·프로파일, 분류 정확도, 적합도, Q행렬 타당화, 문항별 모형 선택, DIF, 학급·학생 진단 보고를 만든다.
+  - title: 비모수 인지진단 (소규모)
+    name: npcd
+    ns: eduirt
+    category: analyses
+    menuGroup: EduIRT
+    menuSubgroup: 인지진단
+    menuTitle: 비모수 인지진단 (소규모)
+    menuSubtitle: NPC · 가중 NPC · G-NPC — 학급·학년 단위
+    description: >-
+      모형을 추정하지 않고 Q행렬의 이상 응답과 가장 가까운 숙달 프로파일로 학생을 분류한다. 학생이 수십 명인 학급·학년에서도 쓸 수 있으며, 동점·판정 여유로 판정 보류를 표시하고 분류 결과로 문항을 점검한다.
+usesNative: true
+minApp: 2.7.0
+datasets:
+  - name: "irt_binary — 이분 문항 20개 (500명)"
+    path: irt_binary.csv
+    description: "정답 1·오답 0, item_01~item_20. 일차원 이분 모형(1PL·2PL·3PL) 연습."
+    tags:
+      - "이분 IRT"
+  - name: "irt_3pl30 — 4지선다 30문항, 추측 있음 (1000명)"
+    path: irt_3pl30.csv
+    description: "모의 자료. 3PL 참값(추측도 .13~.28, 평균 .19). 3PL·사전분포·모형 비교 연습(책 6장)."
+    tags:
+      - "이분 IRT"
+  - name: "irt_mc_raw — 채점하지 않은 4지선다 답지 15문항 (1000명)"
+    path: irt_mc_raw.csv
+    description: "모의 자료. 학생이 고른 답지 번호 1~4. 정답 키 = 3,3,1,3,2,3,2,1,2,4,3,3,4,2,4 (정답 키 칸에 붙여 넣기). 명목반응모형·오답지 분석 연습(책 11장). item_04는 1번 답지가 우수 학생을 끌어당김."
+    tags:
+      - "이분 IRT"
+  - name: "irt_poly — 5점 척도 20문항 (400명)"
+    path: irt_poly.csv
+    description: "1~5점, item_01~item_20. 다분 모형(PCM·GPCM·GRM) 연습."
+    tags:
+      - "다분 IRT"
+  - name: "irt_2factor — 2요인 이분 20문항 (600명)"
+    path: irt_2factor.csv
+    description: "모의 자료. F1 = item_01~10, F2 = item_11~20, 요인 상관 .5. 다차원·이중요인 모형 연습."
+    tags:
+      - "다차원 IRT"
+  - name: "irt_testlet — 지문 4개 × 6문항 (1000명)"
+    path: irt_testlet.csv
+    description: "모의 자료. 2PL 24문항, 지문 1~4 = item_01~06, 07~12, 13~18, 19~24. 지문 효과 분산 1.0, 0.6, 0.3, 0(지문 4는 없음). 이중요인·testlet 모형 연습(책 14장)."
+    tags:
+      - "다차원 IRT"
+  - name: "irt_dif — DIF 이분 20문항 (2집단 각 500명)"
+    path: irt_dif.csv
+    description: "모의 자료. group 0 = 기준, 1 = 초점(평균 −0.3). item_05 균일 DIF, item_12 비균일 DIF. 다집단 IRT·DIF 연습."
+    tags:
+      - "DIF"
+  - name: "irt_link — 연계화·동등화 NEAT (두 검사지 각 600명)"
+    path: irt_link.csv
+    description: "모의 자료. form 1 = 기준(item_01~25), 2 = 새 검사지(item_16~40), 공통 item_16~25. 새 집단 θ ~ N(0.3, 1.1²)."
+    tags:
+      - "연계화·동등화"
+  - name: "irt_bank60 — CAT·MST 문제은행 60문항 (1000명)"
+    path: irt_bank60.csv
+    description: "모의 자료. 2PL 60문항. CAT·MST 시뮬레이션 연습."
+    tags:
+      - "CAT"
+  - name: "irt_explain — 설명적 IRT (30학급 × 20명)"
+    path: irt_explain.csv
+    description: "모의 자료. Rasch 20문항, class(30학급), gender(0/1), pretest. LLTM 문항 특성: 연산 = 1,2,3 반복 / 그림 = 0,0,1,1 반복."
+    tags:
+      - "설명적 IRT"
+  - name: "irt_mixture — 혼합 IRT (잠재 집단 65%·35%)"
+    path: irt_mixture.csv
+    description: "모의 자료. 집단 2는 item_01~10이 어렵고 item_11~20이 쉬움. true_class는 정답 확인용(분석에 넣지 말 것)."
+    tags:
+      - "혼합 IRT"
+  - name: "irt_missing — 결측 응답 25문항 (600명)"
+    path: irt_missing.csv
+    description: "모의 자료. 2PL 25문항. 중간 빈칸 = 생략(능력이 낮고 문항이 어려울수록 잦음), 뒤쪽 연속 빈칸 = 미도달(약 20%가 18~24번에서 멈춤)."
+    tags:
+      - "결측"
+  - name: "irt_rater — 다국면 채점 (학생 200명 × 채점자 2명)"
+    path: irt_rater.csv
+    description: "모의 자료. 한 행 = 학생 × 채점자. 채점자 R1~R5(엄격성 −0.6~0.6, 짝 돌려 연결), 채점 기준 4개 0~3점. R5는 mechanics에서 1.5로짓 더 엄격(편향)."
+    tags:
+      - "다국면 Rasch"
+  - name: "cdm_math — 인지진단 분수 20문항 (1000명)"
+    path: cdm_math.csv
+    description: "모의 자료. 인지요소 4개(A1 분수 개념, A2 통분, A3 받아내림, A4 약분). Q행렬은 모듈 폴더 data/cdm_math_Q.txt(책 부록). item_09는 group 1에서 DIF. true_A1~A4는 정답 확인용."
+    tags:
+      - "인지진단"
+  - name: "cdm_poly — 인지진단 서술형 포함 15문항 (1000명)"
+    path: cdm_poly.csv
+    description: "모의 자료. item_01~10 0/1, item_11~15 서술형 0~2점(순차 모형: 단계마다 필요한 인지요소가 다름). 인지요소 4개는 cdm_math와 같음. Q행렬은 data/cdm_poly_Q.txt. item_12의 2단계는 group 1에서 DIF. true_A1~A4는 정답 확인용."
+    tags:
+      - "인지진단"
+...

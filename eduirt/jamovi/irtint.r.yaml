@@ -1,0 +1,973 @@
+---
+name: irtint
+title: IRT 분석
+jrs: '1.1'
+items:
+- name: instructions
+  title: 안내
+  type: Html
+  visible: true
+- name: mstate
+  title: state
+  type: Image
+  visible: false
+  width: 1
+  height: 1
+  clearWith: &id001
+  - factors
+  - structure
+  - factorCor
+  - nfact
+  - twoTier
+  - items
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - missing
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - dentype
+- name: info
+  title: 모형 정보
+  type: Table
+  clearWith: *id001
+  columns:
+  - name: name
+    title: ''
+    type: text
+  - name: value
+    title: ''
+    type: text
+  refs:
+  - mirt
+  - ggplot2
+- name: fit
+  title: 모형 적합도
+  type: Table
+  rows: 1
+  clearWith: *id001
+  columns:
+  - name: n
+    title: N
+    type: integer
+  - name: npar
+    title: 모수 수
+    type: integer
+  - name: ll
+    title: 로그우도
+    type: number
+  - name: aic
+    title: AIC
+    type: number
+  - name: bic
+    title: BIC
+    type: number
+  - name: sabic
+    title: SABIC
+    type: number
+  - name: hq
+    title: HQ
+    type: number
+- name: m2tab
+  title: 제한정보 적합도
+  type: Table
+  rows: 1
+  visible: (m2)
+  clearWith:
+  - factors
+  - structure
+  - factorCor
+  - nfact
+  - twoTier
+  - items
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - missing
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - dentype
+  - m2type
+  columns:
+  - name: stat
+    title: M2
+    type: number
+  - name: df
+    title: df
+    type: integer
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+  - name: rmsea
+    title: RMSEA
+    type: number
+  - name: rmseaLo
+    title: 90% 하한
+    type: number
+  - name: rmseaHi
+    title: 90% 상한
+    type: number
+  - name: srmsr
+    title: SRMSR
+    type: number
+  - name: tli
+    title: TLI
+    type: number
+  - name: cfi
+    title: CFI
+    type: number
+  refs:
+  - maydeu
+- name: pars
+  title: 문항 모수
+  type: Table
+  clearWith:
+  - factors
+  - structure
+  - factorCor
+  - nfact
+  - twoTier
+  - items
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - missing
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - dentype
+  - parType
+  columns:
+  - name: item
+    title: 문항
+    type: text
+  - name: itype
+    title: 모형
+    type: text
+- name: load
+  title: 요인부하량 (표준화)
+  type: Table
+  visible: (loadings)
+  clearWith:
+  - factors
+  - structure
+  - factorCor
+  - nfact
+  - twoTier
+  - items
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - missing
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - dentype
+  - rotate
+  columns:
+  - name: item
+    title: 문항
+    type: text
+- name: fcor
+  title: 요인 간 상관
+  type: Table
+  visible: (loadings)
+  clearWith:
+  - factors
+  - structure
+  - factorCor
+  - nfact
+  - twoTier
+  - items
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - missing
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - dentype
+  - rotate
+  columns:
+  - name: f
+    title: ''
+    type: text
+- name: gpars
+  title: 잠재 분포 모수
+  type: Table
+  visible: (groupPars)
+  clearWith: *id001
+  columns:
+  - name: par
+    title: 모수
+    type: text
+  - name: est
+    title: 추정값
+    type: number
+  - name: se
+    title: SE
+    type: number
+- name: ifit
+  title: 문항 적합도
+  type: Table
+  visible: (itemfit)
+  clearWith:
+  - factors
+  - structure
+  - factorCor
+  - nfact
+  - twoTier
+  - items
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - missing
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - dentype
+  - fitStats
+  - padjust
+  - scoreMethod
+  columns:
+  - name: item
+    title: 문항
+    type: text
+- name: ldtab
+  title: 지역 의존성
+  type: Table
+  visible: (ld)
+  clearWith:
+  - factors
+  - structure
+  - factorCor
+  - nfact
+  - twoTier
+  - items
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - missing
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - dentype
+  - ldType
+  - ldCut
+  columns:
+  - name: i1
+    title: 문항 1
+    type: text
+  - name: i2
+    title: 문항 2
+    type: text
+  - name: val
+    title: 값
+    type: number
+  - name: x2
+    title: χ²
+    type: number
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: misstab
+  title: 결측 응답 요약
+  type: Table
+  visible: (missTab)
+  clearWith: *id001
+  columns:
+  - name: item
+    title: 문항
+    type: text
+  - name: n
+    title: 응답
+    type: integer
+  - name: omit
+    title: 생략
+    type: integer
+  - name: nr
+    title: 미도달
+    type: integer
+  - name: pct
+    title: 결측 %
+    type: number
+- name: pfit
+  title: 피험자 적합도
+  type: Table
+  visible: (personfit)
+  clearWith:
+  - factors
+  - structure
+  - factorCor
+  - nfact
+  - twoTier
+  - items
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - missing
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - dentype
+  - scoreMethod
+  columns:
+  - name: stat
+    title: ''
+    type: text
+  - name: value
+    title: ''
+    type: number
+- name: pflag
+  title: 적합하지 않은 피험자
+  type: Table
+  visible: (personList)
+  clearWith:
+  - factors
+  - structure
+  - factorCor
+  - nfact
+  - twoTier
+  - items
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - missing
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - dentype
+  - scoreMethod
+  - personN
+  columns:
+  - name: row
+    title: 행
+    type: integer
+  - name: sum
+    title: 합산점수
+    type: number
+  - name: nresp
+    title: 응답 수
+    type: integer
+  - name: theta
+    title: θ
+    type: number
+  - name: zh
+    title: Zh
+    type: number
+  - name: outfit
+    title: outfit
+    type: number
+  - name: infit
+    title: infit
+    type: number
+- name: rel
+  title: 신뢰도
+  type: Table
+  visible: (reliability)
+  clearWith:
+  - factors
+  - structure
+  - factorCor
+  - nfact
+  - twoTier
+  - items
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - missing
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - dentype
+  - scoreMethod
+  columns:
+  - name: f
+    title: 요인
+    type: text
+  - name: marg
+    title: 주변 신뢰도
+    type: number
+  - name: emp
+    title: 경험적 신뢰도
+    type: number
+- name: scoreTab
+  title: 능력 추정값 요약
+  type: Table
+  visible: (scores)
+  clearWith:
+  - factors
+  - structure
+  - factorCor
+  - nfact
+  - twoTier
+  - items
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - missing
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - dentype
+  - scoreMethod
+  columns:
+  - name: f
+    title: 요인
+    type: text
+  - name: n
+    title: N
+    type: integer
+  - name: mean
+    title: 평균
+    type: number
+  - name: sd
+    title: SD
+    type: number
+  - name: min
+    title: 최솟값
+    type: number
+  - name: max
+    title: 최댓값
+    type: number
+  - name: mse
+    title: 평균 SE
+    type: number
+- name: sumtab
+  title: 합산점수–θ 변환표
+  type: Table
+  visible: (sumTable)
+  clearWith: *id001
+  columns:
+  - name: sum
+    title: 합산점수
+    type: integer
+  - name: theta
+    title: θ (EAP)
+    type: number
+  - name: se
+    title: SE
+    type: number
+  - name: obs
+    title: 관찰 빈도
+    type: integer
+  - name: exp
+    title: 기대 빈도
+    type: number
+- name: waldtab
+  title: Wald 검정
+  type: Table
+  clearWith:
+  - factors
+  - structure
+  - factorCor
+  - nfact
+  - twoTier
+  - items
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - missing
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - dentype
+  - wald
+  columns:
+  - name: test
+    title: 제약
+    type: text
+  - name: w
+    title: W
+    type: number
+  - name: df
+    title: df
+    type: integer
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: boottab
+  title: 부트스트랩 표준오차
+  type: Table
+  visible: (boot)
+  clearWith:
+  - factors
+  - structure
+  - factorCor
+  - nfact
+  - twoTier
+  - items
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - missing
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - dentype
+  - bootR
+  columns:
+  - name: item
+    title: 문항
+    type: text
+  - name: par
+    title: 모수
+    type: text
+  - name: est
+    title: 추정값
+    type: number
+  - name: se
+    title: 부트스트랩 SE
+    type: number
+  - name: lo
+    title: 2.5%
+    type: number
+    superTitle: 95% 백분위 CI
+  - name: hi
+    title: 97.5%
+    type: number
+    superTitle: 95% 백분위 CI
+- name: areatab
+  title: 구간 정보량
+  type: Table
+  visible: (areaInfo)
+  clearWith:
+  - factors
+  - structure
+  - factorCor
+  - nfact
+  - twoTier
+  - items
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - missing
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - dentype
+  - areaLo
+  - areaHi
+  columns:
+  - name: item
+    title: 문항
+    type: text
+  - name: info
+    title: 구간 정보
+    type: number
+  - name: total
+    title: 전체 정보
+    type: number
+  - name: prop
+    title: 비율
+    type: number
+- name: mdtab
+  title: 다차원 문항 지수
+  type: Table
+  visible: (multiIdx)
+  clearWith: *id001
+  columns:
+  - name: item
+    title: 문항
+    type: text
+  - name: mdisc
+    title: MDISC
+    type: number
+- name: itemTrace
+  title: 문항특성곡선
+  type: Array
+  visible: (plotTrace)
+  template:
+    title: ($key)
+    type: Image
+    width: 500
+    height: 380
+    renderFun: .plotItemTrace
+    clearWith: *id001
+- name: itemEmp
+  title: 경험적 문항특성곡선
+  type: Array
+  visible: (plotEmp)
+  template:
+    title: ($key)
+    type: Image
+    width: 500
+    height: 380
+    renderFun: .plotItemEmp
+    clearWith:
+    - factors
+    - structure
+    - factorCor
+    - nfact
+    - twoTier
+    - items
+    - code
+    - toggle
+    - itemtype
+    - itemtypeSpec
+    - answerKey
+    - missing
+    - method
+    - quadpts
+    - tol
+    - ncycles
+    - se
+    - setype
+    - dentype
+    - empBins
+- name: itemInfo
+  title: 문항정보함수
+  type: Array
+  visible: (plotInfo)
+  template:
+    title: ($key)
+    type: Image
+    width: 500
+    height: 380
+    renderFun: .plotItemInfo
+    clearWith: *id001
+- name: itemScore
+  title: 문항 기대점수 곡선
+  type: Array
+  visible: (plotItemScore)
+  template:
+    title: ($key)
+    type: Image
+    width: 500
+    height: 380
+    renderFun: .plotItemScore
+    clearWith: *id001
+- name: groupTrace
+  title: 묶음 문항특성곡선
+  type: Array
+  visible: (groupTrace)
+  template:
+    title: ($key)
+    type: Image
+    width: 600
+    height: 420
+    renderFun: .plotGroup
+    clearWith:
+    - factors
+    - structure
+    - factorCor
+    - nfact
+    - twoTier
+    - items
+    - code
+    - toggle
+    - itemtype
+    - itemtypeSpec
+    - answerKey
+    - missing
+    - method
+    - quadpts
+    - tol
+    - ncycles
+    - se
+    - setype
+    - dentype
+    - groupMode
+    - groupSize
+    - groupSpec
+- name: groupInfo
+  title: 묶음 문항정보함수
+  type: Array
+  visible: (groupInfo)
+  template:
+    title: ($key)
+    type: Image
+    width: 600
+    height: 420
+    renderFun: .plotGroup
+    clearWith:
+    - factors
+    - structure
+    - factorCor
+    - nfact
+    - twoTier
+    - items
+    - code
+    - toggle
+    - itemtype
+    - itemtypeSpec
+    - answerKey
+    - missing
+    - method
+    - quadpts
+    - tol
+    - ncycles
+    - se
+    - setype
+    - dentype
+    - groupMode
+    - groupSize
+    - groupSpec
+- name: tif
+  title: 검사정보함수와 표준오차
+  type: Image
+  width: 500
+  height: 380
+  renderFun: .plotTif
+  visible: (plotTif)
+  clearWith: *id001
+- name: tcc
+  title: 검사특성곡선
+  type: Image
+  width: 500
+  height: 380
+  renderFun: .plotTcc
+  visible: (plotTcc)
+  clearWith: *id001
+- name: rxx
+  title: 조건부 신뢰도
+  type: Image
+  width: 500
+  height: 380
+  renderFun: .plotRxx
+  visible: (plotRxx)
+  clearWith: *id001
+- name: thetaHist
+  title: 능력 추정값 분포
+  type: Image
+  width: 500
+  height: 380
+  renderFun: .plotThetaHist
+  visible: (plotTheta)
+  clearWith:
+  - factors
+  - structure
+  - factorCor
+  - nfact
+  - twoTier
+  - items
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - missing
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - dentype
+  - scoreMethod
+- name: wright
+  title: 문항-피험자 지도
+  type: Image
+  width: 600
+  height: 420
+  renderFun: .plotWright
+  visible: (plotWright)
+  clearWith:
+  - factors
+  - structure
+  - factorCor
+  - nfact
+  - twoTier
+  - items
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - missing
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - dentype
+  - scoreMethod
+- name: apa
+  title: 논문용 결과 (APA 양식)
+  type: Group
+  visible: (apaOut)
+  items:
+  - name: tabs
+    title: ''
+    type: Html
+  - name: cap1
+    title: ''
+    type: Html
+  - name: fig1
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note1
+    title: ''
+    type: Html
+  - name: cap2
+    title: ''
+    type: Html
+  - name: fig2
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note2
+    title: ''
+    type: Html
+  - name: text
+    title: ''
+    type: Html
+- name: thetaOut
+  title: 능력 추정값
+  type: Output
+  initInRun: true
+  measureType: continuous
+  clearWith:
+  - factors
+  - structure
+  - factorCor
+  - nfact
+  - twoTier
+  - items
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - missing
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - dentype
+  - scoreMethod
+- name: seOut
+  title: 능력 추정 표준오차
+  type: Output
+  initInRun: true
+  measureType: continuous
+  clearWith:
+  - factors
+  - structure
+  - factorCor
+  - nfact
+  - twoTier
+  - items
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - missing
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - dentype
+  - scoreMethod
+- name: zhOut
+  title: 피험자 적합도 Zh
+  type: Output
+  measureType: continuous
+  clearWith:
+  - factors
+  - structure
+  - factorCor
+  - nfact
+  - twoTier
+  - items
+  - code
+  - toggle
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - missing
+  - method
+  - quadpts
+  - tol
+  - ncycles
+  - se
+  - setype
+  - dentype
+  - scoreMethod
+...

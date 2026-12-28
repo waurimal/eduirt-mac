@@ -1,0 +1,483 @@
+---
+name: cdm
+title: 인지진단 모형
+jrs: '1.1'
+items:
+- name: instructions
+  title: 안내
+  type: Html
+  visible: true
+- name: info
+  title: 모형 정보
+  type: Table
+  clearWith: &id001
+  - items
+  - code
+  - toggle
+  - model
+  - modelSpec
+  - attDist
+  - hierarchy
+  - mono
+  - answerKey
+  columns:
+  - name: name
+    title: ''
+    type: text
+  - name: value
+    title: ''
+    type: text
+  refs:
+  - GDINA
+  - gdina
+  - seqgdina
+  - ggplot2
+- name: qtab
+  title: Q행렬
+  type: Table
+  clearWith: *id001
+  columns:
+  - name: item
+    title: 문항
+    type: text
+- name: fit
+  title: 상대 적합도
+  type: Table
+  clearWith: *id001
+  columns:
+  - name: model
+    title: 모형
+    type: text
+  - name: npar
+    title: 모수 수
+    type: integer
+  - name: dev
+    title: −2LL
+    type: number
+  - name: aic
+    title: AIC
+    type: number
+  - name: bic
+    title: BIC
+    type: number
+  - name: caic
+    title: CAIC
+    type: number
+  - name: sabic
+    title: SABIC
+    type: number
+- name: abs
+  title: 절대 적합도
+  type: Table
+  rows: 1
+  visible: (absFit)
+  clearWith: *id001
+  columns:
+  - name: m2
+    title: M2
+    type: number
+  - name: df
+    title: df
+    type: integer
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+  - name: rmsea
+    title: RMSEA2
+    type: number
+  - name: lo
+    title: 90% 하한
+    type: number
+  - name: hi
+    title: 90% 상한
+    type: number
+  - name: srmsr
+    title: SRMSR
+    type: number
+  refs:
+  - maydeu
+- name: pars
+  title: 문항 모수
+  type: Table
+  clearWith:
+  - items
+  - code
+  - toggle
+  - model
+  - modelSpec
+  - attDist
+  - hierarchy
+  - mono
+  - answerKey
+  - parType
+  columns:
+  - name: item
+    title: 문항
+    type: text
+  - name: model
+    title: 모형
+    type: text
+- name: prev
+  title: 인지요소 숙달률
+  type: Table
+  visible: (prevTab)
+  clearWith: *id001
+  columns:
+  - name: att
+    title: 인지요소
+    type: text
+  - name: label
+    title: 이름
+    type: text
+  - name: p
+    title: 숙달률
+    type: number
+  - name: acc
+    title: 분류 정확도
+    type: number
+  - name: cons
+    title: 분류 일관성
+    type: number
+- name: classes
+  title: 잠재 집단(숙달 프로파일) 비율
+  type: Table
+  visible: (classTab)
+  clearWith: *id001
+  columns:
+  - name: pattern
+    title: 프로파일
+    type: text
+  - name: label
+    title: 숙달한 인지요소
+    type: text
+  - name: prop
+    title: 추정 비율
+    type: number
+  - name: n
+    title: MAP 배정 인원
+    type: integer
+  - name: acc
+    title: 분류 정확도
+    type: number
+- name: acc
+  title: 분류 정확도·일관성
+  type: Table
+  visible: (accTab)
+  clearWith: *id001
+  columns:
+  - name: level
+    title: 수준
+    type: text
+  - name: acc
+    title: 정확도
+    type: number
+  - name: cons
+    title: 일관성
+    type: number
+- name: ho
+  title: 고차 인지요소 모형
+  type: Table
+  clearWith: *id001
+  columns:
+  - name: att
+    title: 인지요소
+    type: text
+  - name: slope
+    title: 기울기
+    type: number
+  - name: int
+    title: 절편
+    type: number
+- name: ifit
+  title: 문항 적합도
+  type: Table
+  visible: (itemFit)
+  clearWith: *id001
+  columns:
+  - name: item
+    title: 문항
+    type: text
+  - name: rmax
+    title: 최대 |z| (상관)
+    type: number
+  - name: rp
+    title: 조정 p (상관)
+    type: number
+    format: zto,pvalue
+  - name: lmax
+    title: 최대 |z| (로그 오즈비)
+    type: number
+  - name: lp
+    title: 조정 p (로그 오즈비)
+    type: number
+    format: zto,pvalue
+- name: qv
+  title: Q행렬 타당화 (PVAF)
+  type: Table
+  visible: (qval)
+  clearWith:
+  - items
+  - code
+  - toggle
+  - model
+  - modelSpec
+  - attDist
+  - hierarchy
+  - mono
+  - answerKey
+  - qvalEps
+  columns:
+  - name: item
+    title: 문항
+    type: text
+  - name: orig
+    title: 지정 q벡터
+    type: text
+  - name: pvafo
+    title: PVAF (지정)
+    type: number
+  - name: sug
+    title: 제안 q벡터
+    type: text
+  - name: pvafs
+    title: PVAF (제안)
+    type: number
+  refs:
+  - pvaf
+- name: imod
+  title: 문항별 모형 선택 (Wald)
+  type: Table
+  visible: (itemModel)
+  clearWith: *id001
+  columns:
+  - name: item
+    title: 문항
+    type: text
+  - name: sel
+    title: 선택 모형
+    type: text
+- name: mcomp
+  title: 모형 비교 (모든 문항에 같은 모형)
+  type: Table
+  visible: (compareModels)
+  clearWith: *id001
+  columns:
+  - name: model
+    title: 모형
+    type: text
+  - name: npar
+    title: 모수 수
+    type: integer
+  - name: ll
+    title: 로그우도
+    type: number
+  - name: aic
+    title: AIC
+    type: number
+  - name: bic
+    title: BIC
+    type: number
+  - name: x2
+    title: LR χ² (vs G-DINA)
+    type: number
+  - name: df
+    title: df
+    type: integer
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: difTab
+  title: DIF (집단 간 문항 모수 Wald 검정)
+  type: Table
+  visible: (dif)
+  clearWith:
+  - items
+  - code
+  - toggle
+  - model
+  - modelSpec
+  - attDist
+  - hierarchy
+  - mono
+  - answerKey
+  - group
+  columns:
+  - name: item
+    title: 문항
+    type: text
+  - name: x2
+    title: χ²
+    type: number
+  - name: df
+    title: df
+    type: integer
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+  - name: ph
+    title: Holm p
+    type: number
+    format: zto,pvalue
+  - name: ua
+    title: UA (효과크기)
+    type: number
+  refs:
+  - CDM
+- name: clusterTab
+  title: 학급 인지요소 지도 (평균 숙달 확률)
+  type: Table
+  visible: (plotCluster)
+  clearWith:
+  - items
+  - code
+  - toggle
+  - model
+  - modelSpec
+  - attDist
+  - hierarchy
+  - mono
+  - answerKey
+  - cluster
+  columns:
+  - name: cl
+    title: 학급
+    type: text
+  - name: n
+    title: N
+    type: integer
+- name: stuTab
+  title: 학생 진단 보고서
+  type: Table
+  clearWith:
+  - items
+  - code
+  - toggle
+  - model
+  - modelSpec
+  - attDist
+  - hierarchy
+  - mono
+  - answerKey
+  - student
+  columns:
+  - name: att
+    title: 인지요소
+    type: text
+  - name: label
+    title: 이름
+    type: text
+  - name: p
+    title: 숙달 확률
+    type: number
+  - name: dec
+    title: 판정
+    type: text
+- name: prevPlot
+  title: 인지요소 숙달률
+  type: Image
+  width: 550
+  height: 380
+  renderFun: .plotPrev
+  visible: (plotPrev)
+  clearWith: *id001
+- name: itemPlots
+  title: 문항별 정답 확률
+  type: Array
+  visible: (plotItem)
+  template:
+    title: ($key)
+    type: Image
+    width: 520
+    height: 360
+    renderFun: .plotItem
+    clearWith: *id001
+- name: clusterPlot
+  title: 학급 인지요소 지도
+  type: Image
+  width: 650
+  height: 450
+  renderFun: .plotCluster
+  visible: (plotCluster)
+  clearWith:
+  - items
+  - code
+  - toggle
+  - model
+  - modelSpec
+  - attDist
+  - hierarchy
+  - mono
+  - answerKey
+  - cluster
+- name: stuPlot
+  title: 학생 진단 보고서
+  type: Image
+  width: 550
+  height: 360
+  renderFun: .plotStudent
+  clearWith:
+  - items
+  - code
+  - toggle
+  - model
+  - modelSpec
+  - attDist
+  - hierarchy
+  - mono
+  - answerKey
+  - student
+- name: apa
+  title: 논문용 결과 (APA 양식)
+  type: Group
+  visible: (apaOut)
+  items:
+  - name: tabs
+    title: ''
+    type: Html
+  - name: cap1
+    title: ''
+    type: Html
+  - name: fig1
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note1
+    title: ''
+    type: Html
+  - name: cap2
+    title: ''
+    type: Html
+  - name: fig2
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note2
+    title: ''
+    type: Html
+  - name: text
+    title: ''
+    type: Html
+- name: probOut
+  title: 인지요소 숙달 확률
+  type: Output
+  initInRun: true
+  measureType: continuous
+  clearWith: *id001
+- name: profOut
+  title: 숙달 프로파일 (MAP)
+  type: Output
+  measureType: nominal
+  clearWith: *id001
+- name: countOut
+  title: 숙달 인지요소 수
+  type: Output
+  measureType: continuous
+  clearWith: *id001
+...

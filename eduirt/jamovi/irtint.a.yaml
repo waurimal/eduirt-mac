@@ -1,0 +1,459 @@
+---
+name: irtint
+title: IRT 분석 (인터랙티브)
+menuGroup: EduIRT
+version: 1.0.0
+jas: '1.2'
+description:
+  main: 문항을 요인 상자에 끌어 넣어 일차원·다차원(확인적·탐색적)·이중요인 IRT 모형을 mirt로 추정한다.
+  R:
+    dontrun: true
+    usage: irtint(data, factors = list(list(label = "F1", vars = paste0("item_", sprintf("%02d", 1:20)))))
+options:
+- name: data
+  type: Data
+- name: factors
+  title: 요인
+  type: Array
+  default:
+  - label: F1
+    vars: []
+  template:
+    type: Group
+    elements:
+    - name: label
+      type: String
+    - name: vars
+      type: Variables
+      suggested:
+      - nominal
+      - ordinal
+      - continuous
+      permitted:
+      - numeric
+- name: structure
+  title: 모형 구조
+  type: List
+  options:
+  - name: cfa
+    title: 확인적 (요인 상자)
+  - name: efa
+    title: 탐색적 (요인 수 지정)
+  - name: bifactor
+    title: 이중요인
+  default: cfa
+- name: factorCor
+  title: 요인 간 상관 추정
+  type: Bool
+  default: true
+- name: twoTier
+  title: Two-tier 일반 요인
+  type: String
+  default: ''
+- name: nfact
+  title: 탐색적 요인 수
+  type: Integer
+  min: 1
+  max: 10
+  default: 2
+- name: rotate
+  title: 회전
+  type: List
+  options:
+  - name: oblimin
+    title: oblimin
+  - name: geominQ
+    title: geomin (사각)
+  - name: promax
+    title: promax
+  - name: varimax
+    title: varimax
+  - name: geominT
+    title: geomin (직각)
+  - name: none
+    title: 안 함
+  default: oblimin
+- name: itemtype
+  title: 문항 모형
+  type: List
+  options:
+  - name: auto
+    title: 자동 (2PL·GRM)
+  - name: Rasch
+    title: Rasch (1PL·PCM)
+  - name: 2PL
+    title: 2PL
+  - name: 3PL
+    title: 3PL
+  - name: 3PLu
+    title: 3PLu (상한)
+  - name: 4PL
+    title: 4PL
+  - name: graded
+    title: GRM (등급반응)
+  - name: grsm
+    title: GRSM
+  - name: gpcm
+    title: GPCM (일반화)
+  - name: gpcmIRT
+    title: GPCM (IRT 모수화)
+  - name: rsm
+    title: RSM (평정척도)
+  - name: nominal
+    title: 명목반응
+  - name: sequential
+    title: 순차반응
+  - name: Tutz
+    title: Tutz 순차
+  - name: ggum
+    title: GGUM (일반화 전개)
+  - name: ideal
+    title: 이상점
+  - name: monopoly
+    title: 단조 다항
+  default: auto
+- name: itemtypeSpec
+  title: '문항별 모형 (예: 3PL: 1-5)'
+  type: String
+  default: ''
+- name: answerKey
+  title: '정답 키 (예: 3,1,4,2)'
+  type: String
+  default: ''
+- name: missing
+  title: 결측 처리
+  type: List
+  options:
+  - name: asis
+    title: 그대로 결측
+  - name: zero
+    title: 모두 0점 (오답)
+  - name: omitzero
+    title: 생략 0점·미도달 결측
+  default: asis
+- name: missTab
+  title: 결측 응답 요약 (문항별 생략·미도달)
+  type: Bool
+  default: false
+- name: method
+  title: 추정 방법
+  type: List
+  options:
+  - name: EM
+    title: EM (고정 구적점)
+  - name: QMCEM
+    title: QMCEM (준몬테카를로)
+  - name: MHRM
+    title: MH-RM
+  - name: MCEM
+    title: MCEM
+  default: EM
+- name: quadpts
+  title: 구적점 수 (0 = 자동)
+  type: Integer
+  min: 0
+  max: 200
+  default: 0
+- name: tol
+  title: 수렴 기준 TOL (0 = 기본값)
+  type: Number
+  min: 0
+  default: 0
+- name: ncycles
+  title: 최대 반복 수
+  type: Integer
+  min: 10
+  max: 100000
+  default: 500
+- name: se
+  title: 모수 표준오차
+  type: Bool
+  default: false
+- name: setype
+  title: 표준오차 방법
+  type: List
+  options:
+  - name: Oakes
+    title: Oakes
+  - name: crossprod
+    title: 교차곱
+  - name: Louis
+    title: Louis
+  - name: sandwich
+    title: 샌드위치
+  - name: Richardson
+    title: Richardson
+  - name: Fisher
+    title: Fisher 정보
+  - name: complete
+    title: 완전자료
+  - name: MHRM
+    title: MH-RM
+  default: Oakes
+- name: dentype
+  title: 잠재 분포
+  type: List
+  options:
+  - name: Gaussian
+    title: 정규
+  - name: empiricalhist
+    title: 경험적 히스토그램
+  - name: empiricalhist_Woods
+    title: 경험적 (Woods)
+  - name: Davidian-4
+    title: Davidian 곡선 (4차)
+  default: Gaussian
+- name: m2
+  title: 제한정보 적합도 (M2)
+  type: Bool
+  default: true
+- name: m2type
+  title: M2 종류
+  type: List
+  options:
+  - name: auto
+    title: 자동 (M2*·C2)
+  - name: M2*
+    title: M2*
+  - name: M2
+    title: M2
+  - name: C2
+    title: C2
+  default: auto
+- name: parType
+  title: 모수 표기
+  type: List
+  options:
+  - name: irt
+    title: IRT 모수 (a, b, g, u)
+  - name: si
+    title: 기울기-절편 (a, d)
+  default: irt
+- name: loadings
+  title: 요인부하량·공통성
+  type: Bool
+  default: true
+- name: groupPars
+  title: 잠재 분포 모수 (평균·공분산)
+  type: Bool
+  default: false
+- name: itemfit
+  title: 문항 적합도
+  type: Bool
+  default: true
+- name: fitStats
+  title: 문항 적합도 통계
+  type: NMXList
+  options:
+  - name: S_X2
+    title: S-X²
+  - name: Zh
+    title: Zh
+  - name: infit
+    title: infit·outfit
+  - name: X2
+    title: X² (Bock)
+  - name: G2
+    title: G²
+  - name: PV_Q1
+    title: PV-Q1
+  default:
+  - S_X2
+- name: padjust
+  title: p값 보정
+  type: List
+  options:
+  - name: none
+    title: 안 함
+  - name: holm
+    title: Holm
+  - name: BH
+    title: Benjamini-Hochberg
+  - name: bonferroni
+    title: Bonferroni
+  default: none
+- name: ld
+  title: 지역 의존성
+  type: Bool
+  default: false
+- name: ldType
+  title: LD 지표
+  type: List
+  options:
+  - name: Q3
+    title: Yen Q3
+  - name: LD
+    title: LD χ² · Cramér V
+  default: Q3
+- name: ldCut
+  title: 표시 기준 (|Q3| 또는 |V| 이상)
+  type: Number
+  min: 0
+  max: 1
+  default: 0.2
+- name: personfit
+  title: 피험자 적합도 (Zh·infit·outfit)
+  type: Bool
+  default: false
+- name: personList
+  title: 적합하지 않은 피험자 목록
+  type: Bool
+  default: false
+- name: personN
+  title: 목록에 보일 인원 (Zh가 낮은 순)
+  type: Integer
+  min: 1
+  max: 500
+  default: 20
+- name: reliability
+  title: 신뢰도 (주변·경험적)
+  type: Bool
+  default: true
+- name: scoreMethod
+  title: 능력 추정 방법
+  type: List
+  options:
+  - name: EAP
+    title: EAP
+  - name: MAP
+    title: MAP
+  - name: ML
+    title: ML
+  - name: WLE
+    title: WLE
+  - name: EAPsum
+    title: EAP (합산점수)
+  - name: plausible
+    title: 유의측정값
+  default: EAP
+- name: scores
+  title: 능력 추정값 요약
+  type: Bool
+  default: true
+- name: sumTable
+  title: 합산점수–θ 변환표
+  type: Bool
+  default: false
+- name: plotTrace
+  title: 문항특성곡선 / 범주반응곡선
+  type: Bool
+  default: false
+- name: plotInfo
+  title: 문항정보함수
+  type: Bool
+  default: false
+- name: plotItemScore
+  title: 문항 기대점수 곡선
+  type: Bool
+  default: false
+- name: groupMode
+  title: 묶음 그래프
+  type: List
+  options:
+  - name: none
+    title: 그리지 않음
+  - name: all
+    title: 모든 문항
+  - name: chunk
+    title: N문항씩
+  - name: custom
+    title: 직접 지정
+  default: none
+- name: groupSize
+  title: 한 그래프의 문항 수
+  type: Integer
+  min: 2
+  max: 50
+  default: 5
+- name: groupSpec
+  title: '묶음 (예: 1-5; 6, 8, 10)'
+  type: String
+  default: ''
+- name: groupTrace
+  title: 묶음 문항특성곡선
+  type: Bool
+  default: true
+- name: groupInfo
+  title: 묶음 문항정보함수
+  type: Bool
+  default: false
+- name: plotTif
+  title: 검사정보함수와 표준오차
+  type: Bool
+  default: true
+- name: plotTcc
+  title: 검사특성곡선 (기대 총점)
+  type: Bool
+  default: false
+- name: plotRxx
+  title: 조건부 신뢰도
+  type: Bool
+  default: false
+- name: plotTheta
+  title: 능력 추정값 분포
+  type: Bool
+  default: false
+- name: plotWright
+  title: 문항-피험자 지도 (Wright map)
+  type: Bool
+  default: false
+- name: wald
+  title: Wald 제약식
+  type: String
+  default: ''
+- name: boot
+  title: 부트스트랩 표준오차·신뢰구간
+  type: Bool
+  default: false
+- name: bootR
+  title: 부트스트랩 반복 수
+  type: Integer
+  min: 10
+  max: 5000
+  default: 100
+- name: areaInfo
+  title: 구간 정보량
+  type: Bool
+  default: false
+- name: areaLo
+  title: 구간 하한 θ
+  type: Number
+  default: -2
+- name: areaHi
+  title: 구간 상한 θ
+  type: Number
+  default: 2
+- name: multiIdx
+  title: 다차원 문항 지수 (MDISC·MDIFF)
+  type: Bool
+  default: false
+- name: plotEmp
+  title: 경험적 문항특성곡선 (관찰 vs 모형)
+  type: Bool
+  default: false
+- name: empBins
+  title: 능력 구간 수
+  type: Integer
+  min: 3
+  max: 30
+  default: 10
+- name: thetaOut
+  title: 능력 추정값
+  type: Output
+- name: seOut
+  title: 능력 추정 표준오차
+  type: Output
+- name: zhOut
+  title: 피험자 적합도 Zh
+  type: Output
+- name: apaOut
+  title: 논문용 결과 (APA 표·그림·결과 기술)
+  type: Bool
+  default: false
+- name: apaNum
+  title: 표·그림 시작 번호
+  type: Integer
+  min: 1
+  max: 99
+  default: 1
+...

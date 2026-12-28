@@ -1,0 +1,108 @@
+---
+title: CAT 시뮬레이션
+name: irtcat
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+- type: VariableSupplier
+  persistentItems: false
+  stretchFactor: 1
+  children:
+  - type: TargetLayoutBox
+    label: 문항
+    children:
+    - type: VariablesListBox
+      name: items
+      isTarget: true
+- type: CollapseBox
+  label: 문제은행 보정
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: ComboBox
+      name: itemtype
+    - type: TextBox
+      name: itemtypeSpec
+      format: string
+      width: largest
+    - type: TextBox
+      name: answerKey
+      format: string
+      width: largest
+    - type: TextBox
+      name: ncycles
+      format: number
+- type: CollapseBox
+  label: CAT 설정
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: TextBox
+      name: nsim
+      format: number
+    - type: ComboBox
+      name: thetaSource
+    - type: ComboBox
+      name: select
+    - type: TextBox
+      name: randomesque
+      format: number
+    - type: TextBox
+      name: startTheta
+      format: number
+    - type: ComboBox
+      name: estimator
+    - type: TextBox
+      name: maxItems
+      format: number
+    - type: TextBox
+      name: minItems
+      format: number
+    - type: TextBox
+      name: seStop
+      format: number
+    - type: TextBox
+      name: seed
+      format: number
+- type: CollapseBox
+  label: 출력
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: plotExample
+      children:
+      - type: TextBox
+        name: exampleTheta
+        format: number
+        enable: (plotExample)
+    - type: CheckBox
+      name: plotCond
+    - type: CheckBox
+      name: plotExpo
+- type: CollapseBox
+  label: 논문용 결과 (APA)
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: apaOut
+      children:
+      - type: TextBox
+        name: apaNum
+        format: number
+        enable: (apaOut)
+...

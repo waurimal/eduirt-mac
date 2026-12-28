@@ -1,0 +1,16 @@
+Package: eduirt
+Type: Package
+Title: Item Response Theory Analysis for jamovi
+Version: 1.0.0
+Author: Hyunseok Kwak
+Maintainer: Hyunseok Kwak <waurimal@snuecse.org>
+Description: Item response theory analysis for jamovi:
+        estimates dichotomous
+        (1PL, 2PL, 3PL) or polytomous (PCM, GPCM, GRM) models with mirt,
+        compares them by AIC, BIC and likelihood ratio tests, and reports
+        item parameters, item fit, M2, item and test information, CSEM
+        and EAP ability estimates.
+License: GPL-3
+Encoding: UTF-8
+LazyData: false
+Imports: jmvcore (>= 2.3.0), R6, ggplot2, mirt, TAM, eRm, psychotools, GDINA, CDM

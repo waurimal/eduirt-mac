@@ -1,0 +1,269 @@
+---
+name: irtmg
+title: 다집단 IRT·DIF
+menuGroup: EduIRT
+version: 1.0.0
+jas: '1.2'
+description:
+  main: mirt::multipleGroup으로 집단 간 측정동일성을 비교하고, DIF(우도비)·DRF/DTF·SIBTEST로 차별기능문항을 찾는다.
+  R:
+    dontrun: true
+    usage: irtmg(data, items = paste0("item_", sprintf("%02d", 1:20)), group = "gender")
+options:
+- name: data
+  type: Data
+- name: items
+  title: 문항
+  type: Variables
+  suggested:
+  - nominal
+  - ordinal
+  - continuous
+  permitted:
+  - numeric
+- name: group
+  title: 집단
+  type: Variable
+  suggested:
+  - nominal
+  - ordinal
+  permitted:
+  - factor
+  - numeric
+- name: anchors
+  title: 앵커 문항
+  type: Variables
+  suggested:
+  - nominal
+  - ordinal
+  - continuous
+  permitted:
+  - numeric
+  default: null
+- name: syntax
+  type: String
+  hidden: true
+  default: ''
+- name: code
+  type: String
+  hidden: true
+  default: ''
+- name: toggle
+  type: Bool
+  hidden: true
+  default: false
+- name: itemtype
+  title: 문항 모형
+  type: List
+  options:
+  - name: auto
+    title: 자동 (2PL·GRM)
+  - name: Rasch
+    title: Rasch (1PL·PCM)
+  - name: 2PL
+    title: 2PL
+  - name: 3PL
+    title: 3PL
+  - name: 3PLu
+    title: 3PLu (상한)
+  - name: 4PL
+    title: 4PL
+  - name: graded
+    title: GRM (등급반응)
+  - name: grsm
+    title: GRSM
+  - name: gpcm
+    title: GPCM (일반화)
+  - name: gpcmIRT
+    title: GPCM (IRT 모수화)
+  - name: rsm
+    title: RSM (평정척도)
+  - name: nominal
+    title: 명목반응
+  - name: sequential
+    title: 순차반응
+  - name: Tutz
+    title: Tutz 순차
+  - name: ggum
+    title: GGUM (일반화 전개)
+  - name: ideal
+    title: 이상점
+  - name: monopoly
+    title: 단조 다항
+  default: auto
+- name: itemtypeSpec
+  title: '문항별 모형 (예: 3PL: 1-5)'
+  type: String
+  default: ''
+- name: answerKey
+  title: '정답 키 (예: 3,1,4,2)'
+  type: String
+  default: ''
+- name: invariance
+  title: 동일성 수준
+  type: List
+  options:
+  - name: configural
+    title: 형태 동일
+  - name: metric
+    title: 기울기 동일
+  - name: scalar
+    title: 기울기·절편 동일
+  - name: anchor
+    title: 앵커 문항만 동일
+  default: scalar
+- name: compareInv
+  title: 동일성 수준 비교 (형태·기울기·절편)
+  type: Bool
+  default: true
+- name: dif
+  title: DIF 검정 (우도비)
+  type: Bool
+  default: true
+- name: difPars
+  title: 검정할 모수
+  type: List
+  options:
+  - name: all
+    title: 기울기 + 절편
+  - name: int
+    title: 절편(난이도)만
+  - name: slope
+    title: 기울기(변별도)만
+  default: all
+- name: difScheme
+  title: 절차
+  type: List
+  options:
+  - name: auto
+    title: 자동
+  - name: drop
+    title: drop (하나씩 풀기)
+  - name: add
+    title: add (하나씩 고정)
+  - name: drop_sequential
+    title: drop 순차 (앵커 정화)
+  - name: add_sequential
+    title: add 순차
+  default: auto
+- name: padjust
+  title: p값 보정
+  type: List
+  options:
+  - name: none
+    title: 안 함
+  - name: holm
+    title: Holm
+  - name: BH
+    title: Benjamini-Hochberg
+  - name: bonferroni
+    title: Bonferroni
+  default: holm
+- name: drf
+  title: DRF·DTF 효과크기
+  type: Bool
+  default: false
+- name: sibtest
+  title: SIBTEST (문항별)
+  type: Bool
+  default: false
+- name: groupParsTab
+  title: 집단별 문항 모수
+  type: Bool
+  default: true
+- name: parType
+  title: 모수 표기
+  type: List
+  options:
+  - name: irt
+    title: IRT 모수 (a, b, g, u)
+  - name: si
+    title: 기울기-절편 (a, d)
+  default: irt
+- name: latentTab
+  title: 집단별 잠재 평균·분산
+  type: Bool
+  default: true
+- name: plotGroupTrace
+  title: 집단별 문항특성곡선
+  type: Bool
+  default: true
+- name: plotWhich
+  title: 그릴 문항
+  type: List
+  options:
+  - name: dif
+    title: DIF 문항만
+  - name: all
+    title: 모든 문항
+  default: dif
+- name: plotGroupTcc
+  title: 집단별 검사특성곡선
+  type: Bool
+  default: false
+- name: method
+  title: 추정 방법
+  type: List
+  options:
+  - name: EM
+    title: EM (고정 구적점)
+  - name: QMCEM
+    title: QMCEM (준몬테카를로)
+  - name: MHRM
+    title: MH-RM
+  - name: MCEM
+    title: MCEM
+  default: EM
+- name: quadpts
+  title: 구적점 수 (0 = 자동)
+  type: Integer
+  min: 0
+  max: 200
+  default: 0
+- name: tol
+  title: 수렴 기준 TOL (0 = 기본값)
+  type: Number
+  min: 0
+  default: 0
+- name: ncycles
+  title: 최대 반복 수
+  type: Integer
+  min: 10
+  max: 100000
+  default: 500
+- name: se
+  title: 모수 표준오차
+  type: Bool
+  default: false
+- name: setype
+  title: 표준오차 방법
+  type: List
+  options:
+  - name: Oakes
+    title: Oakes
+  - name: crossprod
+    title: 교차곱
+  - name: Louis
+    title: Louis
+  - name: sandwich
+    title: 샌드위치
+  - name: Richardson
+    title: Richardson
+  - name: Fisher
+    title: Fisher 정보
+  - name: complete
+    title: 완전자료
+  - name: MHRM
+    title: MH-RM
+  default: Oakes
+- name: apaOut
+  title: 논문용 결과 (APA 표·그림·결과 기술)
+  type: Bool
+  default: false
+- name: apaNum
+  title: 표·그림 시작 번호
+  type: Integer
+  min: 1
+  max: 99
+  default: 1
+...

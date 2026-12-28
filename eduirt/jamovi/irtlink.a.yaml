@@ -1,0 +1,156 @@
+---
+name: irtlink
+title: IRT 연계화·동등화
+menuGroup: EduIRT
+version: 1.0.0
+jas: '1.2'
+description:
+  main: '공통 문항 비동등 집단(NEAT) 설계: 동시 추정, 분리 추정 후 Mean/Mean·Mean/Sigma·Haebara·Stocking-Lord 척도 연계화, IRT 진점수·관찰점수 동등화.'
+  R:
+    dontrun: true
+    usage: irtlink(data, items = paste0("item_", sprintf("%02d", 1:30)), form = "form", anchors = paste0("item_",
+      sprintf("%02d", 11:20)))
+options:
+- name: data
+  type: Data
+- name: items
+  title: 문항
+  type: Variables
+  suggested:
+  - nominal
+  - ordinal
+  - continuous
+  permitted:
+  - numeric
+- name: form
+  title: 검사지 (집단)
+  type: Variable
+  suggested:
+  - nominal
+  permitted:
+  - factor
+  - numeric
+- name: anchors
+  title: 공통 문항
+  type: Variables
+  suggested:
+  - nominal
+  - ordinal
+  - continuous
+  permitted:
+  - numeric
+- name: itemtype
+  title: 문항 모형
+  type: List
+  options:
+  - name: auto
+    title: 자동 (2PL·GRM)
+  - name: Rasch
+    title: Rasch (1PL·PCM)
+  - name: 2PL
+    title: 2PL
+  - name: 3PL
+    title: 3PL
+  - name: 3PLu
+    title: 3PLu (상한)
+  - name: 4PL
+    title: 4PL
+  - name: graded
+    title: GRM (등급반응)
+  - name: grsm
+    title: GRSM
+  - name: gpcm
+    title: GPCM (일반화)
+  - name: gpcmIRT
+    title: GPCM (IRT 모수화)
+  - name: rsm
+    title: RSM (평정척도)
+  - name: nominal
+    title: 명목반응
+  - name: sequential
+    title: 순차반응
+  - name: Tutz
+    title: Tutz 순차
+  - name: ggum
+    title: GGUM (일반화 전개)
+  - name: ideal
+    title: 이상점
+  - name: monopoly
+    title: 단조 다항
+  default: auto
+- name: itemtypeSpec
+  title: '문항별 모형 (예: 3PL: 1-5)'
+  type: String
+  default: ''
+- name: answerKey
+  title: '정답 키 (예: 3,1,4,2)'
+  type: String
+  default: ''
+- name: concurrent
+  title: 동시 추정 (다집단, 공통 문항 고정)
+  type: Bool
+  default: true
+- name: separate
+  title: 분리 추정 + 연계화 상수
+  type: Bool
+  default: true
+- name: linkMethods
+  title: 연계화 방법
+  type: NMXList
+  options:
+  - name: mm
+    title: Mean/Mean
+  - name: ms
+    title: Mean/Sigma
+  - name: hb
+    title: Haebara
+  - name: sl
+    title: Stocking-Lord
+  default:
+  - mm
+  - ms
+  - hb
+  - sl
+- name: trueScore
+  title: IRT 진점수 동등화
+  type: Bool
+  default: true
+- name: obsScore
+  title: IRT 관찰점수 동등화
+  type: Bool
+  default: true
+- name: synW
+  title: 새 검사지 비중 (0 ~ 1)
+  type: Number
+  min: 0
+  max: 1
+  default: 0.5
+- name: scoreDist
+  title: 점수 분포 요약 (합성 집단)
+  type: Bool
+  default: true
+- name: plotTcc
+  title: 두 검사지의 검사특성곡선
+  type: Bool
+  default: true
+- name: plotEq
+  title: 동등화 함수
+  type: Bool
+  default: true
+- name: ncycles
+  title: 최대 반복 수
+  type: Integer
+  min: 10
+  max: 100000
+  default: 2000
+- name: apaOut
+  title: 논문용 결과 (APA 표·그림·결과 기술)
+  type: Bool
+  default: false
+- name: apaNum
+  title: 표·그림 시작 번호
+  type: Integer
+  min: 1
+  max: 99
+  default: 1
+...

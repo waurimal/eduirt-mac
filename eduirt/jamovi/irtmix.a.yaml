@@ -1,0 +1,125 @@
+---
+name: irtmix
+title: 혼합 IRT (잠재 집단)
+menuGroup: EduIRT
+version: 1.0.0
+jas: '1.2'
+description:
+  main: multipleGroup(dentype = "mixture-K")로 문항 모수가 다른 잠재 집단을 찾는다. 집단 수 비교, 집단 비율·문항 모수, 소속 확률.
+  R:
+    dontrun: true
+    usage: irtmix(data, items = paste0("item_", sprintf("%02d", 1:20)), nclass = 2)
+options:
+- name: data
+  type: Data
+- name: items
+  title: 문항
+  type: Variables
+  suggested:
+  - nominal
+  - ordinal
+  - continuous
+  permitted:
+  - numeric
+- name: itemtype
+  title: 문항 모형
+  type: List
+  options:
+  - name: auto
+    title: 자동 (2PL·GRM)
+  - name: Rasch
+    title: Rasch (1PL·PCM)
+  - name: 2PL
+    title: 2PL
+  - name: 3PL
+    title: 3PL
+  - name: 3PLu
+    title: 3PLu (상한)
+  - name: 4PL
+    title: 4PL
+  - name: graded
+    title: GRM (등급반응)
+  - name: grsm
+    title: GRSM
+  - name: gpcm
+    title: GPCM (일반화)
+  - name: gpcmIRT
+    title: GPCM (IRT 모수화)
+  - name: rsm
+    title: RSM (평정척도)
+  - name: nominal
+    title: 명목반응
+  - name: sequential
+    title: 순차반응
+  - name: Tutz
+    title: Tutz 순차
+  - name: ggum
+    title: GGUM (일반화 전개)
+  - name: ideal
+    title: 이상점
+  - name: monopoly
+    title: 단조 다항
+  default: auto
+- name: itemtypeSpec
+  title: '문항별 모형 (예: 3PL: 1-5)'
+  type: String
+  default: ''
+- name: answerKey
+  title: '정답 키 (예: 3,1,4,2)'
+  type: String
+  default: ''
+- name: nclass
+  title: 잠재 집단 수
+  type: Integer
+  min: 2
+  max: 8
+  default: 2
+- name: compareK
+  title: 집단 수 1~K 비교
+  type: Bool
+  default: true
+- name: nstarts
+  title: 무선 시작값 수 (지역 최대 방지)
+  type: Integer
+  min: 1
+  max: 50
+  default: 3
+- name: seed
+  title: 난수 시드
+  type: Integer
+  default: 1234
+- name: classPars
+  title: 집단별 문항 모수
+  type: Bool
+  default: true
+- name: plotProfile
+  title: 집단별 문항 난이도 프로파일
+  type: Bool
+  default: true
+- name: plotTrace
+  title: 집단별 문항특성곡선
+  type: Bool
+  default: false
+- name: classOut
+  title: 잠재 집단
+  type: Output
+- name: postOut
+  title: 소속 확률 (최대)
+  type: Output
+- name: ncycles
+  title: 최대 반복 수
+  type: Integer
+  min: 10
+  max: 100000
+  default: 2000
+- name: apaOut
+  title: 논문용 결과 (APA 표·그림·결과 기술)
+  type: Bool
+  default: false
+- name: apaNum
+  title: 표·그림 시작 번호
+  type: Integer
+  min: 1
+  max: 99
+  default: 1
+...

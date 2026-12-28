@@ -1,0 +1,164 @@
+---
+name: irtmix
+title: 혼합 IRT
+jrs: '1.1'
+items:
+- name: instructions
+  title: 안내
+  type: Html
+  visible: true
+- name: info
+  title: 모형 정보
+  type: Table
+  clearWith: &id001
+  - items
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - nclass
+  - nstarts
+  - ncycles
+  - seed
+  columns:
+  - name: name
+    title: ''
+    type: text
+  - name: value
+    title: ''
+    type: text
+  refs:
+  - mirt
+  - ggplot2
+- name: kcomp
+  title: 잠재 집단 수 비교
+  type: Table
+  visible: (compareK)
+  clearWith:
+  - items
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - nclass
+  - nstarts
+  - ncycles
+  - seed
+  - compareK
+  columns:
+  - name: k
+    title: 집단 수
+    type: integer
+  - name: npar
+    title: 모수 수
+    type: integer
+  - name: ll
+    title: 로그우도
+    type: number
+  - name: aic
+    title: AIC
+    type: number
+  - name: bic
+    title: BIC
+    type: number
+  - name: sabic
+    title: SABIC
+    type: number
+  - name: entropy
+    title: 엔트로피
+    type: number
+- name: classes
+  title: 잠재 집단
+  type: Table
+  clearWith: *id001
+  columns:
+  - name: cls
+    title: 집단
+    type: text
+  - name: pi
+    title: 추정 비율
+    type: number
+  - name: n
+    title: 배정 인원
+    type: integer
+  - name: pct
+    title: 배정 %
+    type: number
+  - name: post
+    title: 평균 소속 확률
+    type: number
+- name: cpars
+  title: 집단별 문항 모수
+  type: Table
+  visible: (classPars)
+  clearWith: *id001
+  columns:
+  - name: cls
+    title: 집단
+    type: text
+  - name: item
+    title: 문항
+    type: text
+- name: profile
+  title: 집단별 문항 난이도 프로파일
+  type: Image
+  width: 650
+  height: 400
+  renderFun: .plotProfile
+  visible: (plotProfile)
+  clearWith: *id001
+- name: ctrace
+  title: 집단별 문항특성곡선
+  type: Array
+  visible: (plotTrace)
+  template:
+    title: ($key)
+    type: Image
+    width: 500
+    height: 380
+    renderFun: .plotCTrace
+    clearWith: *id001
+- name: apa
+  title: 논문용 결과 (APA 양식)
+  type: Group
+  visible: (apaOut)
+  items:
+  - name: tabs
+    title: ''
+    type: Html
+  - name: cap1
+    title: ''
+    type: Html
+  - name: fig1
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note1
+    title: ''
+    type: Html
+  - name: cap2
+    title: ''
+    type: Html
+  - name: fig2
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note2
+    title: ''
+    type: Html
+  - name: text
+    title: ''
+    type: Html
+- name: classOut
+  title: 잠재 집단
+  type: Output
+  measureType: nominal
+  clearWith: *id001
+- name: postOut
+  title: 소속 확률
+  type: Output
+  measureType: continuous
+  clearWith: *id001
+...

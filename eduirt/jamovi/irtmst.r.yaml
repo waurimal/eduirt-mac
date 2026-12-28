@@ -1,0 +1,229 @@
+---
+name: irtmst
+title: MST 시뮬레이션
+jrs: '1.1'
+items:
+- name: instructions
+  title: 안내
+  type: Html
+  visible: true
+- name: bank
+  title: 문제은행
+  type: Table
+  clearWith:
+  - items
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - ncycles
+  columns:
+  - name: name
+    title: ''
+    type: text
+  - name: value
+    title: ''
+    type: text
+  refs:
+  - mirt
+  - ggplot2
+- name: modules
+  title: 조립한 모듈
+  type: Table
+  clearWith: &id001
+  - items
+  - itemtype
+  - itemtypeSpec
+  - answerKey
+  - ncycles
+  - design
+  - pathLen
+  - routeLen
+  - target2
+  - cut2
+  - target3
+  - cut3
+  - routing
+  - nsim
+  - thetaSource
+  - estimator
+  - seed
+  columns:
+  - name: stage
+    title: 단계
+    type: integer
+  - name: module
+    title: 모듈
+    type: text
+  - name: n
+    title: 문항 수
+    type: integer
+  - name: target
+    title: 목표 θ
+    type: number
+  - name: a
+    title: a 평균
+    type: number
+  - name: b
+    title: b 평균
+    type: number
+  - name: expo
+    title: 노출률
+    type: number
+  - name: items
+    title: 문항
+    type: text
+  refs:
+  - yanMst
+- name: summ
+  title: MST 결과 요약
+  type: Table
+  clearWith: *id001
+  columns:
+  - name: name
+    title: 검사
+    type: text
+  - name: len
+    title: 문항 수
+    type: integer
+  - name: bank
+    title: 쓰인 은행 문항
+    type: integer
+  - name: r
+    title: 상관 r(θ, θ̂)
+    type: number
+  - name: bias
+    title: 편향
+    type: number
+  - name: rmse
+    title: RMSE
+    type: number
+  - name: se
+    title: 평균 SE
+    type: number
+- name: cond
+  title: 능력 구간별 RMSE
+  type: Table
+  clearWith: *id001
+  columns:
+  - name: bin
+    title: θ 구간
+    type: text
+  - name: n
+    title: N
+    type: integer
+  - name: mst
+    title: MST
+    type: number
+  - name: cat
+    title: CAT
+    type: number
+  - name: fixed
+    title: 고정형
+    type: number
+  - name: full
+    title: 전체 문항
+    type: number
+- name: route
+  title: 라우팅 결과
+  type: Table
+  clearWith: *id001
+  columns:
+  - name: stage
+    title: 단계
+    type: integer
+  - name: 'true'
+    title: 참 θ로 본 모듈
+    type: text
+  - name: n
+    title: N
+    type: integer
+  - name: e
+    title: 쉬움
+    type: integer
+    superTitle: 실제로 간 모듈
+  - name: m
+    title: 보통
+    type: integer
+    superTitle: 실제로 간 모듈
+  - name: h
+    title: 어려움
+    type: integer
+    superTitle: 실제로 간 모듈
+  - name: hit
+    title: 맞게 간 비율
+    type: number
+- name: paths
+  title: 경로별 결과
+  type: Table
+  clearWith: *id001
+  columns:
+  - name: path
+    title: 경로
+    type: text
+  - name: n
+    title: N
+    type: integer
+  - name: pct
+    title: 비율
+    type: number
+  - name: th
+    title: 참 θ 평균
+    type: number
+  - name: rmse
+    title: RMSE
+    type: number
+  - name: se
+    title: 평균 SE
+    type: number
+- name: infoPlot
+  title: 모듈 정보함수
+  type: Image
+  width: 650
+  height: 380
+  renderFun: .plotInfo
+  visible: (plotInfo)
+  clearWith: *id001
+- name: condPlot
+  title: 능력 구간별 정확도
+  type: Image
+  width: 650
+  height: 380
+  renderFun: .plotCond
+  visible: (plotCond)
+  clearWith: *id001
+- name: apa
+  title: 논문용 결과 (APA 양식)
+  type: Group
+  visible: (apaOut)
+  items:
+  - name: tabs
+    title: ''
+    type: Html
+  - name: cap1
+    title: ''
+    type: Html
+  - name: fig1
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note1
+    title: ''
+    type: Html
+  - name: cap2
+    title: ''
+    type: Html
+  - name: fig2
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note2
+    title: ''
+    type: Html
+  - name: text
+    title: ''
+    type: Html
+...

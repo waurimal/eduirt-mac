@@ -1,0 +1,234 @@
+---
+name: irtrasch
+title: Rasch 분석
+jrs: '1.1'
+items:
+- name: instructions
+  title: 안내
+  type: Html
+  visible: true
+- name: info
+  title: 모형 정보
+  type: Table
+  clearWith: &id001
+  - items
+  - answerKey
+  - model
+  - methods
+  columns:
+  - name: name
+    title: ''
+    type: text
+  - name: value
+    title: ''
+    type: text
+  refs:
+  - eRm
+  - TAM
+  - psychotools
+  - ggplot2
+- name: est
+  title: 문항 난이도 (추정 방식별, 문항 평균 0으로 맞춤)
+  type: Table
+  clearWith: *id001
+  columns:
+  - name: item
+    title: 문항
+    type: text
+- name: thr
+  title: 범주 문턱
+  type: Table
+  visible: (thresholds)
+  clearWith:
+  - items
+  - answerKey
+  - model
+  - methods
+  - fitMethod
+  columns:
+  - name: item
+    title: 문항
+    type: text
+- name: ifit
+  title: 문항 적합도
+  type: Table
+  visible: (itemfit)
+  clearWith:
+  - items
+  - answerKey
+  - model
+  - methods
+  - fitMethod
+  columns:
+  - name: item
+    title: 문항
+    type: text
+  - name: outfit
+    title: outfit MSQ
+    type: number
+  - name: outz
+    title: outfit t
+    type: number
+  - name: infit
+    title: infit MSQ
+    type: number
+  - name: inz
+    title: infit t
+    type: number
+- name: sep
+  title: 분리 지수·신뢰도
+  type: Table
+  visible: (sepRel)
+  clearWith:
+  - items
+  - answerKey
+  - model
+  - methods
+  - fitMethod
+  columns:
+  - name: facet
+    title: ''
+    type: text
+  - name: sd
+    title: 관찰 SD
+    type: number
+  - name: rmse
+    title: RMSE
+    type: number
+  - name: g
+    title: 분리 지수 G
+    type: number
+  - name: strata
+    title: 층 수
+    type: number
+  - name: rel
+    title: 분리 신뢰도
+    type: number
+  refs:
+  - wrightMasters
+- name: lr
+  title: Andersen 우도비 검정
+  type: Table
+  visible: (lrTest)
+  clearWith:
+  - items
+  - answerKey
+  - model
+  - methods
+  - lrSplit
+  - splitVar
+  columns:
+  - name: test
+    title: ''
+    type: text
+  - name: lr
+    title: LR χ²
+    type: number
+  - name: df
+    title: df
+    type: integer
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+  refs:
+  - andersen
+- name: wald
+  title: 문항별 Wald 검정
+  type: Table
+  visible: (waldTest)
+  clearWith:
+  - items
+  - answerKey
+  - model
+  - methods
+  - lrSplit
+  - splitVar
+  columns:
+  - name: item
+    title: 문항
+    type: text
+  - name: b1
+    title: 집단 1 난이도
+    type: number
+  - name: b2
+    title: 집단 2 난이도
+    type: number
+  - name: z
+    title: z
+    type: number
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: cmpPlot
+  title: 추정 방식별 난이도 비교
+  type: Image
+  width: 600
+  height: 420
+  renderFun: .plotCompare
+  visible: (plotCompare)
+  clearWith: *id001
+- name: lrPlot
+  title: 두 집단 난이도 비교
+  type: Image
+  width: 500
+  height: 450
+  renderFun: .plotLR
+  visible: (plotLR)
+  clearWith:
+  - items
+  - answerKey
+  - model
+  - methods
+  - lrSplit
+  - splitVar
+- name: wright
+  title: 문항-피험자 지도
+  type: Image
+  width: 600
+  height: 450
+  renderFun: .plotWright
+  visible: (plotWright)
+  clearWith: *id001
+- name: apa
+  title: 논문용 결과 (APA 양식)
+  type: Group
+  visible: (apaOut)
+  items:
+  - name: tabs
+    title: ''
+    type: Html
+  - name: cap1
+    title: ''
+    type: Html
+  - name: fig1
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note1
+    title: ''
+    type: Html
+  - name: cap2
+    title: ''
+    type: Html
+  - name: fig2
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note2
+    title: ''
+    type: Html
+  - name: text
+    title: ''
+    type: Html
+- name: wleOut
+  title: 능력 추정값 (WLE)
+  type: Output
+  measureType: continuous
+  clearWith: *id001
+...

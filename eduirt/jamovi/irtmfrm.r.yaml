@@ -1,0 +1,262 @@
+---
+name: irtmfrm
+title: 다국면 Rasch 모형
+jrs: '1.1'
+items:
+- name: instructions
+  title: 안내
+  type: Html
+  visible: true
+- name: info
+  title: 모형 정보
+  type: Table
+  clearWith: &id001
+  - person
+  - facets
+  - items
+  - stepType
+  - inter
+  - ncycles
+  columns:
+  - name: name
+    title: ''
+    type: text
+  - name: value
+    title: ''
+    type: text
+  refs:
+  - TAM
+  - linacre
+  - ggplot2
+- name: facetTabs
+  title: 국면별 측정값
+  type: Array
+  visible: (facetFit)
+  template:
+    title: ($key)
+    type: Table
+    clearWith: *id001
+    columns:
+    - name: el
+      title: 요소
+      type: text
+    - name: n
+      title: 관찰 수
+      type: integer
+    - name: obs
+      title: 관찰 평균
+      type: number
+    - name: fair
+      title: 공정 평균
+      type: number
+    - name: m
+      title: 측정값 (로짓)
+      type: number
+    - name: se
+      title: SE
+      type: number
+    - name: infit
+      title: infit MSQ
+      type: number
+    - name: inz
+      title: infit t
+      type: number
+    - name: outfit
+      title: outfit MSQ
+      type: number
+    - name: outz
+      title: outfit t
+      type: number
+- name: steps
+  title: 평정 척도 문턱
+  type: Table
+  clearWith: *id001
+  columns:
+  - name: scale
+    title: 척도
+    type: text
+  - name: step
+    title: 문턱
+    type: text
+  - name: est
+    title: 추정값
+    type: number
+  - name: se
+    title: SE
+    type: number
+- name: sep
+  title: 분리 지수·신뢰도·동질성 검정
+  type: Table
+  visible: (sepTab)
+  clearWith: *id001
+  columns:
+  - name: facet
+    title: 국면
+    type: text
+  - name: sd
+    title: 관찰 SD
+    type: number
+  - name: rmse
+    title: RMSE
+    type: number
+  - name: g
+    title: 분리 지수 G
+    type: number
+  - name: strata
+    title: 층 수
+    type: number
+  - name: rel
+    title: 분리 신뢰도
+    type: number
+  - name: x2
+    title: 고정 χ²
+    type: number
+  - name: df
+    title: df
+    type: integer
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: persons
+  title: 피험자 측정값 요약
+  type: Table
+  visible: (personTab)
+  clearWith: *id001
+  columns:
+  - name: name
+    title: ''
+    type: text
+  - name: value
+    title: ''
+    type: number
+- name: bias
+  title: 편향 분석
+  type: Table
+  clearWith:
+  - person
+  - facets
+  - items
+  - stepType
+  - inter
+  - ncycles
+  - interN
+  columns:
+  - name: a
+    title: ''
+    type: text
+  - name: b
+    title: ''
+    type: text
+  - name: est
+    title: 편향 (로짓)
+    type: number
+  - name: se
+    title: SE
+    type: number
+  - name: t
+    title: t
+    type: number
+  - name: flag
+    title: ''
+    type: text
+- name: comp
+  title: 상호작용 모형 비교
+  type: Table
+  clearWith: *id001
+  columns:
+  - name: model
+    title: 모형
+    type: text
+  - name: npar
+    title: 모수 수
+    type: integer
+  - name: ll
+    title: 로그우도
+    type: number
+  - name: aic
+    title: AIC
+    type: number
+  - name: bic
+    title: BIC
+    type: number
+  - name: x2
+    title: χ²
+    type: number
+  - name: df
+    title: df
+    type: integer
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: wright
+  title: 국면 지도
+  type: Image
+  width: 650
+  height: 480
+  renderFun: .plotWright
+  visible: (plotWright)
+  clearWith: *id001
+- name: catPlot
+  title: 범주 확률 곡선
+  type: Image
+  width: 550
+  height: 400
+  renderFun: .plotCat
+  visible: (plotCat)
+  clearWith: *id001
+- name: biasPlot
+  title: 편향
+  type: Image
+  width: 650
+  height: 420
+  renderFun: .plotBias
+  visible: (plotInter)
+  clearWith: *id001
+- name: apa
+  title: 논문용 결과 (APA 양식)
+  type: Group
+  visible: (apaOut)
+  items:
+  - name: tabs
+    title: ''
+    type: Html
+  - name: cap1
+    title: ''
+    type: Html
+  - name: fig1
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note1
+    title: ''
+    type: Html
+  - name: cap2
+    title: ''
+    type: Html
+  - name: fig2
+    title: ''
+    type: Image
+    width: 560
+    height: 420
+    renderFun: .plotApa
+  - name: note2
+    title: ''
+    type: Html
+  - name: text
+    title: ''
+    type: Html
+- name: thetaOut
+  title: 피험자 측정값 (WLE)
+  type: Output
+  measureType: continuous
+  clearWith: *id001
+- name: fairOut
+  title: 공정 평균
+  type: Output
+  measureType: continuous
+  clearWith: *id001
+...

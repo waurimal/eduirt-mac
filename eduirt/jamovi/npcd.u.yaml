@@ -1,0 +1,111 @@
+---
+title: 비모수 인지진단 (소규모)
+name: npcd
+jus: '3.0'
+stage: 0
+compilerMode: tame
+events:
+  update: ./qeditor::update
+children:
+- type: VariableSupplier
+  persistentItems: false
+  stretchFactor: 1
+  children:
+  - type: TargetLayoutBox
+    label: 문항
+    children:
+    - type: VariablesListBox
+      name: items
+      isTarget: true
+  - type: TargetLayoutBox
+    label: 학급 (선택)
+    children:
+    - type: VariablesListBox
+      name: cluster
+      isTarget: true
+      maxItemCount: 1
+- type: LayoutBox
+  stretchFactor: 1
+  children:
+  - type: CustomControl
+    name: syntax
+    stretchFactor: 1
+    events:
+      creating: ./qeditor::editor_creating
+- type: CollapseBox
+  label: 방법
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: ComboBox
+      name: method
+    - type: TextBox
+      name: hierarchy
+      format: string
+      width: largest
+    - type: TextBox
+      name: answerKey
+      format: string
+      width: largest
+- type: CollapseBox
+  label: 출력
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: prevTab
+    - type: CheckBox
+      name: classTab
+    - type: CheckBox
+      name: itemTab
+    - type: CheckBox
+      name: stuList
+- type: CollapseBox
+  label: 그래프·보고
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: plotPrev
+    - type: CheckBox
+      name: plotCluster
+    - type: TextBox
+      name: student
+      format: number
+- type: CollapseBox
+  label: 저장
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: Output
+      name: profOut
+    - type: Output
+      name: attOut
+- type: CollapseBox
+  label: 논문용 결과 (APA)
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: apaOut
+      children:
+      - type: TextBox
+        name: apaNum
+        format: number
+        enable: (apaOut)
+...
